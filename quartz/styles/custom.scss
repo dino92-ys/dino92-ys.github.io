@@ -453,10 +453,30 @@ article p a {
     text-underline-offset: 0.18em;
 }
 
+:root[saved-theme="light"] {
+    .page > #quartz-body > .sidebar:not(:empty) {
+        background-color: #DEEBCE;
+        border-radius: 12px;
+    }
+
+    .callout[data-callout="abstract"],
+    .callout[data-callout="info"] {
+        background: var(--highlight);
+        border-left: 3px solid var(--secondary);
+    }
+
+    .explorer ul > li > a.active,
+    .explorer .folder-container.active {
+        background: var(--textHighlight);
+        box-shadow: inset 3px 0 var(--secondary);
+        font-weight: 700;
+    }
+}
+
 :root[saved-theme="dark"] {
     body {
-        background-color: #46695C;
-        background-image: linear-gradient(155deg, #766B70, #526F63 32%, #46695C 75%);
+        background-color: #395A4E;
+        background-image: linear-gradient(155deg, #685D63, #456255 32%, #395A4E 75%);
         background-size: cover;
     }
 
