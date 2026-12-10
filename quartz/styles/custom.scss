@@ -512,8 +512,46 @@ article p a {
     border-left: 3px solid var(--secondary);
 }
 
+body[data-slug="index"] article > p:first-of-type,
 body[data-slug="index"] article .callout[data-callout="abstract"] {
     background: var(--garden-profile);
+}
+
+body[data-slug="index"] article .callout[data-callout="abstract"] {
+    --color: var(--secondary);
+    font-style: normal;
+}
+
+body[data-slug="index"] {
+    .center {
+        grid-area: grid-center;
+    }
+
+    .center > hr,
+    .page-footer:empty {
+        display: none;
+    }
+
+    @media (min-width: 801px) {
+        .page > #quartz-body {
+            grid-template-areas:
+                "grid-sidebar-left grid-center"
+                "grid-sidebar-left grid-sidebar-right"
+                "grid-sidebar-left grid-footer"
+                "grid-sidebar-left .";
+            grid-template-rows: max-content max-content max-content 1fr;
+        }
+    }
+
+    @media (min-width: 1200px) {
+        .page > #quartz-body {
+            grid-template-areas:
+                "grid-sidebar-left grid-center grid-sidebar-right"
+                "grid-sidebar-left grid-footer grid-sidebar-right"
+                "grid-sidebar-left . grid-sidebar-right";
+            grid-template-rows: max-content max-content 1fr;
+        }
+    }
 }
 
 // ══════════════════════════════════════════════

@@ -1,11 +1,29 @@
 import { PageLayout, SharedLayout } from "./quartz/cfg"
 import * as Component from "./quartz/components"
+import type { QuartzPluginData } from "./quartz/plugins/vfile"
+
+function isGardenPost({ slug, frontmatter }: QuartzPluginData) {
+  if (!slug || !/^(blog|notes|projects)\//.test(slug)) return false
+  // 프로젝트 글은 폴더의 index.md에 작성하고 문서 번호로 목록 페이지와 구분합니다.
+  return !slug.endsWith("/index") || Boolean(frontmatter?.doc_id)
+}
 
 // components shared across all pages
 export const sharedPageComponents: SharedLayout = {
   head: Component.Head(),
   header: [],
-  afterBody: [],
+  afterBody: [
+    Component.ConditionalRender({
+      component: Component.RecentNotes({
+        title: "최근 글",
+        limit: 3,
+        showTags: false,
+        filter: isGardenPost,
+      }),
+      condition: ({ fileData, allFiles }) =>
+        fileData.slug === "index" && allFiles.some(isGardenPost),
+    }),
+  ],
   footer: Component.Footer({
     links: {
       GitHub: "https://github.com/dino92-ys",

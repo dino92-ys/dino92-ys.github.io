@@ -21,8 +21,8 @@ const config: QuartzConfig = {
       fontOrigin: "googleFonts",
       cdnCaching: true,
       typography: {
-        header: "Nanum Myeongjo",
-        body: "IBM Plex Sans KR",
+        header: "IBM Plex Sans KR",
+        body: { name: "Noto Sans KR", weights: [400, 600, 700], includeItalic: false },
         code: "JetBrains Mono",
       },
       colors: {

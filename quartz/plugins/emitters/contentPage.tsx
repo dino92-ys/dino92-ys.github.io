@@ -103,6 +103,8 @@ export const ContentPage: QuartzEmitterPlugin<Partial<FullPageLayout>> = (userOp
       // find all slugs that changed or were added
       const changedSlugs = new Set<string>()
       for (const changeEvent of changeEvents) {
+        // The home page lists other posts, including ones just removed or made drafts.
+        if (changeEvent.path.endsWith(".md")) changedSlugs.add("index")
         if (!changeEvent.file) continue
         if (changeEvent.type === "add" || changeEvent.type === "change") {
           changedSlugs.add(changeEvent.file.data.slug!)
