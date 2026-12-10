@@ -453,58 +453,19 @@ article p a {
     text-underline-offset: 0.18em;
 }
 
-:root[saved-theme="light"] {
-    .page > #quartz-body > .sidebar:not(:empty) {
-        background-color: #DEEBCE;
-        border-radius: 12px;
-    }
-
-    .callout[data-callout="abstract"],
-    .callout[data-callout="info"] {
-        background: var(--highlight);
-        border-left: 3px solid var(--secondary);
-    }
-
-    .explorer ul > li > a.active,
-    .explorer .folder-container.active {
-        background: var(--textHighlight);
-        box-shadow: inset 3px 0 var(--secondary);
-        font-weight: 700;
-    }
+:root {
+    --garden-panel: #DEEBCE;
+    --garden-profile: #F3F7E9;
 }
 
 :root[saved-theme="dark"] {
+    --garden-panel: var(--light);
+    --garden-profile: #4C705F;
+
     body {
         background-color: #395A4E;
         background-image: linear-gradient(155deg, #685D63, #456255 32%, #395A4E 75%);
         background-size: cover;
-    }
-
-    .page > #quartz-body {
-        > .center,
-        > .sidebar:not(:empty),
-        > footer {
-            background-color: var(--light);
-            border-radius: 12px;
-            box-sizing: border-box;
-            color-scheme: dark;
-        }
-
-        > .center,
-        > footer {
-            padding-inline: clamp(1rem, 3vw, 2rem);
-        }
-
-        > footer {
-            opacity: 1;
-        }
-    }
-
-    .explorer ul > li > a.active,
-    .explorer .folder-container.active {
-        background: var(--textHighlight);
-        box-shadow: inset 3px 0 var(--secondary);
-        font-weight: 700;
     }
 
     .callout,
@@ -513,16 +474,46 @@ article p a {
         border-color: var(--lightgray);
     }
 
-    .callout[data-callout="abstract"],
-    .callout[data-callout="info"] {
-        background: var(--highlight);
-        border-left: 3px solid var(--secondary);
-    }
-
     .graph,
     .toc {
         background: var(--highlight);
     }
+}
+
+.page > #quartz-body {
+    > .center,
+    > .sidebar:not(:empty),
+    > footer {
+        background-color: var(--garden-panel);
+        border-radius: 12px;
+        box-sizing: border-box;
+    }
+
+    > .center,
+    > footer {
+        padding-inline: clamp(1rem, 3vw, 2rem);
+    }
+
+    > footer {
+        opacity: 1;
+    }
+}
+
+.explorer ul > li > a.active,
+.explorer .folder-container.active {
+    background: var(--textHighlight);
+    box-shadow: inset 3px 0 var(--secondary);
+    font-weight: 700;
+}
+
+.callout[data-callout="abstract"],
+.callout[data-callout="info"] {
+    background: var(--highlight);
+    border-left: 3px solid var(--secondary);
+}
+
+body[data-slug="index"] article .callout[data-callout="abstract"] {
+    background: var(--garden-profile);
 }
 
 // ══════════════════════════════════════════════
