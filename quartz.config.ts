@@ -27,34 +27,26 @@ const config: QuartzConfig = {
       },
       colors: {
         lightMode: {
-          // 배경: 완전한 흰색보다 눈이 편안한 아주 연한 민트 그레이 (가독성 베이스)
-          light: "#FDFDFA",
-          // 테두리: 가독성을 방해하지 않는 선명한 구분선
-          lightgray: "#E2E8E4",
-          // 보조 텍스트: 기존보다 진하게 조정하여 읽기 쉽게 변경
-          gray: "#6A7A70",
-          // 본문 텍스트: 가장 중요한 요소. 깊은 숲색으로 대비 극대화
-          darkgray: "#2D3A30",
-          // 제목 텍스트: 지적인 무게감을 주는 짙은 청록색 차콜
-          dark: "#16241B",
-          // 링크 및 강조: 영선님이 요청하신 초록+파랑의 조화 (가시성 높은 시안 블루)
-          secondary: "#2A6B5F",
-          // 보조 강조: 그래프 및 태그용
-          tertiary: "#4A8C7F",
-          // 하이라이트: 텍스트 뒤에 깔리는 은은한 비취색
-          highlight: "rgba(42, 107, 95, 0.07)",
-          textHighlight: "#CDEAE5aa",
+          light: "#F1F6E5",
+          lightgray: "#BCCBA7",
+          gray: "#49553F",
+          darkgray: "#000000",
+          dark: "#000000",
+          secondary: "#235529",
+          tertiary: "#475916",
+          highlight: "#DFEACB",
+          textHighlight: "#D4E98F",
         },
         darkMode: {
-          light: "#101A1A",
-          lightgray: "#536A69",
-          gray: "#AFBEBB",
-          darkgray: "#DCE6E2",
-          dark: "#F7FAF6",
-          secondary: "#78E1C4",
-          tertiary: "#B0CEFF",
-          highlight: "#233C39",
-          textHighlight: "#43615D",
+          light: "#34574C",
+          lightgray: "#759387",
+          gray: "#D6E0D6",
+          darkgray: "#F4F4EA",
+          dark: "#FFFFFF",
+          secondary: "#E6F4A2",
+          tertiary: "#FFD4B8",
+          highlight: "#415F53",
+          textHighlight: "#53673A",
         },
       },
     },

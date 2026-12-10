@@ -448,90 +448,61 @@ footer {
 }
 
 
-// ── 테마 강제 설정: 다크모드를 기본값으로 ──
-:root {
-    --light: #161916;
-    --lightgray: #2A2E2A;
-    --gray: #7A8A7A;
-    --darkgray: #D1D9D1;
-    --dark: #E8EDE4;
-    --secondary: #6DA397; // 초록+파랑 조화 (다크모드용)
-    --tertiary: #8EBDB3;
-    --highlight: rgba(109, 163, 151, 0.15);
+article p a {
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
 }
-
-// ══════════════════════════════════════════════
-//  다크모드 — 달빛 정원
-// ══════════════════════════════════════════════
 
 :root[saved-theme="dark"] {
     body {
-        background-image: radial-gradient(circle,
-                rgba(143, 174, 107, 0.06) 0.5px,
-                transparent 0.5px);
+        background-color: #46695C;
+        background-image: linear-gradient(155deg, #766B70, #526F63 32%, #46695C 75%);
+        background-size: cover;
     }
 
-    article > ul.card-list > li {
-        background: var(--highlight);
-        border-color: var(--lightgray);
-
-        &:hover {
-            box-shadow:
-                0 12px 32px rgba(143, 174, 107, 0.08),
-                0 0 20px rgba(143, 174, 107, 0.04);
+    .page > #quartz-body {
+        > .center,
+        > .sidebar:not(:empty),
+        > footer {
+            background-color: var(--light);
+            border-radius: 12px;
+            box-sizing: border-box;
+            color-scheme: dark;
         }
-    }
 
-    article>p:first-of-type {
-        background: var(--highlight);
-    }
+        > .center,
+        > footer {
+            padding-inline: clamp(1rem, 3vw, 2rem);
+        }
 
-    article p a {
-        text-decoration: underline;
-        text-underline-offset: 0.18em;
+        > footer {
+            opacity: 1;
+        }
     }
 
     .explorer ul > li > a.active,
     .explorer .folder-container.active {
-        background: var(--highlight);
+        background: var(--textHighlight);
         box-shadow: inset 3px 0 var(--secondary);
         font-weight: 700;
     }
 
-    .callout {
-        background: var(--highlight);
+    .callout,
+    article > ul.card-list > li {
+        background-color: var(--highlight);
         border-color: var(--lightgray);
-
-        &[data-callout="info"],
-        &[data-callout="abstract"] {
-            background: var(--highlight);
-            border-left: 3px solid var(--tertiary);
-        }
     }
 
-    .graph {
-        background: rgba(42, 46, 42, 0.5);
+    .callout[data-callout="abstract"],
+    .callout[data-callout="info"] {
+        background: var(--highlight);
+        border-left: 3px solid var(--secondary);
     }
 
+    .graph,
     .toc {
-        background: rgba(42, 46, 42, 0.5);
+        background: var(--highlight);
     }
-
-    pre {
-        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
-    }
-}
-
-// 라이트모드로 전환했을 때만 색상 교체
-:root[saved-theme="light"] {
-    --light: #FBFDFB;
-    --lightgray: #E2E8E4;
-    --gray: #6A7A70;
-    --darkgray: #2D3A30;
-    --dark: #16241B;
-    --secondary: #2A6B5F;
-    --tertiary: #4A8C7F;
-    --highlight: rgba(42, 107, 95, 0.07);
 }
 
 // ══════════════════════════════════════════════
