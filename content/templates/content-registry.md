@@ -14,7 +14,11 @@
 | 001       | PRJ-001 | 프로젝트 | Fashion-MNIST 이미지 분류: CNN으로 10개 의류 클래스 분류    | 2026-09-02  | 2026-09-02  | 초안 | `content/projects/prj-001-fashion-mnist-cnn-20260902/`                      | `/projects/fashion-mnist-cnn`                      |
 | 002       | PRJ-002 | 프로젝트 | Titanic 생존 예측: EDA 기반 특징 공학 실습과 검증 한계      | 2026-09-03  | 2026-09-03  | 초안 | `content/projects/prj-002-titanic-eda-feature-engineering-20260903/`        | `/projects/titanic-eda-feature-engineering`        |
 | 003       | PRJ-003 | 프로젝트 | Spaceship Titanic 이송 예측: 저장된 실행 기록과 재현성 한계 | 2026-09-03  | 2026-09-03  | 초안 | `content/projects/prj-003-spaceship-titanic-transport-prediction-20260903/` | `/projects/spaceship-titanic-transport-prediction` |
-| 004       | PRJ-004 | 프로젝트 | 쿠키 매장의 사전 주문을 출고일별 준비 수량으로 집계하기 | 2026-12-09 | 2026-12-10 | 초안 | `content/projects/prj-004-cookie-order-summary-20261209/` | `/projects/cookie-order-summary` |
+| 004       | PRJ-004 | 프로젝트 | 쿠키 매장의 사전 주문을 출고일별 준비 수량으로 집계하기     | 2026-12-09  | 2026-12-10  | 초안 | `content/projects/prj-004-cookie-order-summary-20261209/`                   | `/projects/cookie-order-summary`                   |
+| 005       | NTE-001 | 노트     | 색인을 다시 만들었을 때 무엇을 비교할까                     | 2026-12-10  | 2026-12-10  | 초안 | `content/notes/AI/nte-001-compare-rebuilt-index-20261210.md`                | `/notes/ai/compare-rebuilt-index`                  |
+| 006       | NTE-002 | 노트     | 한국어 검색에서 짧은 접두사 하나가 중요한 이유              | 2026-12-10  | 2026-12-10  | 초안 | `content/notes/AI/nte-002-korean-negation-prefix-tokens-20261210.md`        | `/notes/ai/korean-negation-prefix-tokens`          |
+| 007       | NTE-003 | 노트     | 예상 밖의 검색 토큰은 어느 단계에서 생겼을까                | 2026-12-10  | 2026-12-10  | 초안 | `content/notes/AI/nte-003-trace-unexpected-search-tokens-20261210.md`       | `/notes/ai/trace-unexpected-search-tokens`         |
+| 008       | NTE-004 | 노트     | Kiwi 사용자 사전 점수에 따라 단어 경계가 어떻게 달라질까    | 2026-12-10  | 2026-12-10  | 초안 | `content/notes/AI/nte-004-kiwi-user-dictionary-score-20261210.md`           | `/notes/ai/kiwi-user-dictionary-score`             |
 
 ## 기존 블로그 문서: 원문 작성일·순서 확인 대기
 
@@ -61,9 +65,10 @@
 
 ## 변경 기록
 
-| 날짜       | 변경                                | 이유                                                               |
-| ---------- | ----------------------------------- | ------------------------------------------------------------------ |
-| 2026-09-02 | 관리 기준과 초기 대장 생성          | 신규 문서의 번호·작성일·표시 제목·URL을 분리해 관리                |
-| 2026-12-10 | 공개 절차를 README로 일원화         | 로컬 검증과 실제 배포를 구분해 공개 상태를 기록                    |
-| 2026-12-10 | 파일명·폴더명의 관리 번호 위치 정정 | 기존 템플릿과 예시의 번호·주제·날짜 순서를 정확히 설명             |
-| 2026-12-11 | 하루 메모로 TID·TIL 정리 방식 추가  | 업무 메모를 한 번 가져와 업무 일지 기입용과 TIL 기입용을 함께 정리 |
+| 날짜       | 변경                                | 이유                                                                                         |
+| ---------- | ----------------------------------- | -------------------------------------------------------------------------------------------- |
+| 2026-09-02 | 관리 기준과 초기 대장 생성          | 신규 문서의 번호·작성일·표시 제목·URL을 분리해 관리                                          |
+| 2026-12-10 | 공개 절차를 README로 일원화         | 로컬 검증과 실제 배포를 구분해 공개 상태를 기록                                              |
+| 2026-12-10 | 파일명·폴더명의 관리 번호 위치 정정 | 기존 템플릿과 예시의 번호·주제·날짜 순서를 정확히 설명                                       |
+| 2026-12-11 | 하루 메모로 TID·TIL 정리 방식 추가  | 업무 메모를 한 번 가져와 업무 일지 기입용과 TIL 기입용을 함께 정리                           |
+| 2026-12-11 | 하루 메모 정리 기준 보완            | TID 표의 부모·하위 이슈 행과 결과·근거 칸 작성법, TIL 추가 후보와 원래 항목별 처리 표를 정함 |
