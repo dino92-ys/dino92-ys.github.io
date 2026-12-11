@@ -22,6 +22,7 @@ export const sharedPageComponents: SharedLayout = {
         title: "최근 글",
         limit: 3,
         showTags: false,
+        showExcerpt: true,
         filter: isGardenPost,
       }),
       condition: ({ fileData, allFiles }) =>

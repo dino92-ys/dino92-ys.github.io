@@ -28,13 +28,15 @@ try {
 
   await page("blog/one", "Oldest", "2026-01-01")
   await page("notes/two", "Second", "2026-01-02")
+  const longLead = "가".repeat(118) + "🍪쿠키"
+  await appendFile(path.join(content, "notes/two.md"), longLead, "utf8")
   await page("projects/example/index", "Project", "2026-01-03", "doc_id: PRJ-001\n")
   await appendFile(
     path.join(content, "projects/example/index.md"),
-    "\n## Summary\n\nIntro.\n\n## Results\n\nDone.\n",
+    "\n## 한 줄 요약\n\nIntro.\n\n## 배경과 문제\n\nFirst problem. More detail.\n\n## Results\n\nDone.\n",
     "utf8",
   )
-  await page("blog/four", "Newest", "2026-01-04")
+  await page("blog/four", "Newest", "2026-01-04", "description: A short opening question?\n")
   const home = await buildHome()
   const project = await readFile(path.join(output, "projects/example/index.html"), "utf8")
   assert.match(project, /class="[^"]*toc-header"/)
@@ -45,6 +47,10 @@ try {
   assert.match(portfolio, />Project<\/a>/)
   const recent = home.match(/<div class="recent-notes">.*?<\/ul>/s)?.[0]
   assert.ok(recent)
+  assert.doesNotMatch(recent, /A short opening question|More detail/)
+  assert.match(recent, /class="recent-excerpt">First problem\.<\/p>/)
+  assert.match(recent, /class="recent-excerpt">Intro\.<\/p>/)
+  assert.ok(recent.includes("가".repeat(118) + "🍪…</p>"))
   assert.deepEqual(
     [...recent.matchAll(/class="internal">([^<]+)<\/a>/g)].map((m) => m[1]),
     ["Newest", "Project", "Second"],

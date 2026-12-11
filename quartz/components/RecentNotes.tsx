@@ -7,12 +7,14 @@ import { Date, getDate } from "./Date"
 import { GlobalConfiguration } from "../cfg"
 import { i18n } from "../i18n"
 import { classNames } from "../util/lang"
+import { toString } from "hast-util-to-string"
 
 interface Options {
   title?: string
   limit: number
   linkToMore: SimpleSlug | false
   showTags: boolean
+  showExcerpt: boolean
   filter: (f: QuartzPluginData) => boolean
   sort: (f1: QuartzPluginData, f2: QuartzPluginData) => number
 }
@@ -21,9 +23,36 @@ const defaultOptions = (cfg: GlobalConfiguration): Options => ({
   limit: 3,
   linkToMore: false,
   showTags: true,
+  showExcerpt: false,
   filter: () => true,
   sort: byDateAndAlphabetical(cfg),
 })
+
+function shorten(text: string) {
+  const characters = Array.from(text)
+  return characters.length > 120 ? characters.slice(0, 119).join("").trimEnd() + "…" : text
+}
+
+function excerptsFor(page: QuartzPluginData) {
+  let section = ""
+  let first = ""
+  let summary = ""
+  let background = ""
+  for (const node of page.htmlAst?.children ?? []) {
+    if (node.type !== "element") continue
+    if (/^h[1-6]$/.test(node.tagName)) section = String(node.properties.id ?? "")
+    if (node.tagName !== "p") continue
+    const text = toString(node).replace(/\s+/g, " ").trim()
+    first ||= text
+    if (section === "한-줄-요약") summary ||= text
+    if (section === "배경과-문제") background ||= text
+    if (summary && background) break
+  }
+  const lead = background.split(/(?<=[.!?。！？])\s/u, 1)[0]
+  return summary || background
+    ? [summary, shorten(lead)].filter(Boolean)
+    : [shorten(first)].filter(Boolean)
+}
 
 export default ((userOpts?: Partial<Options>) => {
   const RecentNotes: QuartzComponent = ({
@@ -42,6 +71,7 @@ export default ((userOpts?: Partial<Options>) => {
           {pages.slice(0, opts.limit).map((page) => {
             const title = page.frontmatter?.title ?? i18n(cfg.locale).propertyDefaults.title
             const tags = page.frontmatter?.tags ?? []
+            const excerpts = opts.showExcerpt ? excerptsFor(page) : []
 
             return (
               <li class="recent-li">
@@ -58,6 +88,9 @@ export default ((userOpts?: Partial<Options>) => {
                       <Date date={getDate(cfg, page)!} locale={cfg.locale} />
                     </p>
                   )}
+                  {excerpts.map((text) => (
+                    <p class="recent-excerpt">{text}</p>
+                  ))}
                   {opts.showTags && (
                     <ul class="tags">
                       {tags.map((tag) => (
