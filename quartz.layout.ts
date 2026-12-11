@@ -2,6 +2,10 @@ import { PageLayout, SharedLayout } from "./quartz/cfg"
 import * as Component from "./quartz/components"
 import type { QuartzPluginData } from "./quartz/plugins/vfile"
 
+export function isProjectArticle({ slug, frontmatter }: QuartzPluginData) {
+  return slug?.startsWith("projects/") === true && /^PRJ-\d+$/.test(String(frontmatter?.doc_id))
+}
+
 function isGardenPost({ slug, frontmatter }: QuartzPluginData) {
   if (!slug || !/^(blog|notes|projects)\//.test(slug)) return false
   // 프로젝트 글은 폴더의 index.md에 작성하고 문서 번호로 목록 페이지와 구분합니다.

@@ -456,11 +456,13 @@ article p a {
 :root {
     --garden-panel: #DEEBCE;
     --garden-profile: #F3F7E9;
+    --project-tag-bg: #FFF0B5;
 }
 
 :root[saved-theme="dark"] {
     --garden-panel: var(--light);
     --garden-profile: #4C705F;
+    --project-tag-bg: #DDEB99;
 
     body {
         background-color: #395A4E;
@@ -522,7 +524,79 @@ body[data-slug="index"] article .callout[data-callout="abstract"] {
     font-style: normal;
 }
 
-body[data-slug="index"] {
+body[data-slug^="projects/"]:has(.center > article) {
+    .page-header .tags a.tag-link {
+        background: var(--project-tag-bg);
+        color: #23432D;
+        border-color: #84915A;
+
+        &:hover, &:focus-visible {
+            opacity: 1;
+            text-decoration: underline;
+        }
+    }
+
+    .sidebar.right > * {
+        min-width: 0;
+    }
+
+    @media (max-width: 800px) {
+        .page > #quartz-body {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+
+    article > h2#한-줄-요약 + p {
+        background: var(--garden-profile);
+        border-left: 3px solid var(--secondary);
+        border-radius: 12px;
+        padding: 1rem 1.25rem;
+    }
+
+    .table-container {
+        margin-block: 1rem;
+        border: 1px solid var(--lightgray);
+        border-radius: 12px;
+
+        table {
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            font-variant-numeric: tabular-nums;
+        }
+
+        thead {
+            background: var(--garden-profile);
+        }
+
+        td, th {
+            vertical-align: top;
+            word-break: keep-all;
+        }
+    }
+}
+
+// 프로젝트 상세의 소제목과 표 가독성
+body[data-slug^="projects/"]:has(.center > article) .center > article {
+    > h2 {
+        border-bottom: 0;
+        border-inline-start: 4px solid var(--secondary);
+        padding: 0 0 0 0.65rem;
+        line-height: 1.4;
+    }
+
+    .table-container :is(th, td) {
+        padding: 0.55rem 0.85rem;
+        line-height: 1.65;
+    }
+
+    .table-container tbody tr:nth-child(even) {
+        background-color: color-mix(in srgb, var(--garden-profile) 50%, var(--garden-panel));
+    }
+}
+
+body[data-slug="index"],
+body[data-slug^="projects/"]:has(.center > article) {
     .center {
         grid-area: grid-center;
     }

@@ -6,7 +6,11 @@ import BodyConstructor from "../../components/Body"
 import { pageResources, renderPage } from "../../components/renderPage"
 import { FullPageLayout } from "../../cfg"
 import { pathToRoot } from "../../util/path"
-import { defaultContentPageLayout, sharedPageComponents } from "../../../quartz.layout"
+import {
+  defaultContentPageLayout,
+  isProjectArticle,
+  sharedPageComponents,
+} from "../../../quartz.layout"
 import { Content } from "../../components"
 import { styleText } from "util"
 import { write } from "./helpers"
@@ -43,6 +47,11 @@ async function processContent(
     slug,
     ext: ".html",
   })
+}
+
+function isContentPage(data: QuartzPluginData) {
+  const slug = data.slug!
+  return !slug.startsWith("tags/") && (!slug.endsWith("/index") || isProjectArticle(data))
 }
 
 export const ContentPage: QuartzEmitterPlugin<Partial<FullPageLayout>> = (userOpts) => {
@@ -83,8 +92,7 @@ export const ContentPage: QuartzEmitterPlugin<Partial<FullPageLayout>> = (userOp
           containsIndex = true
         }
 
-        // only process home page, non-tag pages, and non-index pages
-        if (slug.endsWith("/index") || slug.startsWith("tags/")) continue
+        if (!isContentPage(file.data)) continue
         yield processContent(ctx, tree, file.data, allFiles, opts, resources)
       }
 
@@ -114,7 +122,7 @@ export const ContentPage: QuartzEmitterPlugin<Partial<FullPageLayout>> = (userOp
       for (const [tree, file] of content) {
         const slug = file.data.slug!
         if (!changedSlugs.has(slug)) continue
-        if (slug.endsWith("/index") || slug.startsWith("tags/")) continue
+        if (!isContentPage(file.data)) continue
 
         yield processContent(ctx, tree, file.data, allFiles, opts, resources)
       }

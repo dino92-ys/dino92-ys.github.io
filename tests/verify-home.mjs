@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"
 import { execFileSync } from "node:child_process"
-import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises"
+import { appendFile, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import path from "node:path"
 
@@ -29,8 +29,20 @@ try {
   await page("blog/one", "Oldest", "2026-01-01")
   await page("notes/two", "Second", "2026-01-02")
   await page("projects/example/index", "Project", "2026-01-03", "doc_id: PRJ-001\n")
+  await appendFile(
+    path.join(content, "projects/example/index.md"),
+    "\n## Summary\n\nIntro.\n\n## Results\n\nDone.\n",
+    "utf8",
+  )
   await page("blog/four", "Newest", "2026-01-04")
   const home = await buildHome()
+  const project = await readFile(path.join(output, "projects/example/index.html"), "utf8")
+  assert.match(project, /class="[^"]*toc-header"/)
+  assert.match(project, /href="#results"/)
+  assert.doesNotMatch(project, /class="page-listing"/)
+  const portfolio = await readFile(path.join(output, "projects/index.html"), "utf8")
+  assert.match(portfolio, /class="page-listing"/)
+  assert.match(portfolio, />Project<\/a>/)
   const recent = home.match(/<div class="recent-notes">.*?<\/ul>/s)?.[0]
   assert.ok(recent)
   assert.deepEqual(
