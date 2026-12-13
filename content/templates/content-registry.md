@@ -15,10 +15,10 @@
 | 002       | PRJ-002 | 프로젝트 | Titanic 생존 예측: EDA 기반 특징 공학 실습과 검증 한계      | 2026-09-03  | 2026-09-03  | 초안 | `content/projects/prj-002-titanic-eda-feature-engineering-20260903/`        | `/projects/titanic-eda-feature-engineering`        |
 | 003       | PRJ-003 | 프로젝트 | Spaceship Titanic 이송 예측: 저장된 실행 기록과 재현성 한계 | 2026-09-03  | 2026-09-03  | 초안 | `content/projects/prj-003-spaceship-titanic-transport-prediction-20260903/` | `/projects/spaceship-titanic-transport-prediction` |
 | 004       | PRJ-004 | 프로젝트 | 쿠키 매장의 사전 주문을 출고일별 준비 수량으로 집계하기     | 2026-12-09  | 2026-12-10  | 초안 | `content/projects/prj-004-cookie-order-summary-20261209/`                   | `/projects/cookie-order-summary`                   |
-| 005       | NTE-001 | 노트     | 색인을 다시 만들었을 때 무엇을 비교할까                     | 2026-12-10  | 2026-12-10  | 초안 | `content/notes/AI/nte-001-compare-rebuilt-index-20261210.md`                | `/notes/ai/compare-rebuilt-index`                  |
-| 006       | NTE-002 | 노트     | 한국어 검색에서 짧은 접두사 하나가 중요한 이유              | 2026-12-10  | 2026-12-10  | 초안 | `content/notes/AI/nte-002-korean-negation-prefix-tokens-20261210.md`        | `/notes/ai/korean-negation-prefix-tokens`          |
-| 007       | NTE-003 | 노트     | 예상 밖의 검색 토큰은 어느 단계에서 생겼을까                | 2026-12-10  | 2026-12-10  | 초안 | `content/notes/AI/nte-003-trace-unexpected-search-tokens-20261210.md`       | `/notes/ai/trace-unexpected-search-tokens`         |
-| 008       | NTE-004 | 노트     | Kiwi 사용자 사전 점수에 따라 단어 경계가 어떻게 달라질까    | 2026-12-10  | 2026-12-10  | 초안 | `content/notes/AI/nte-004-kiwi-user-dictionary-score-20261210.md`           | `/notes/ai/kiwi-user-dictionary-score`             |
+| 005       | NTE-001 | 노트     | 색인을 다시 만들었을 때 무엇을 비교할까                     | 2026-12-10  | 2026-12-14  | 초안 | `content/notes/AI/nte-001-compare-rebuilt-index-20261210.md`                | `/notes/ai/compare-rebuilt-index`                  |
+| 006       | NTE-002 | 노트     | 한국어 검색에서 짧은 접두사 하나가 중요한 이유              | 2026-12-10  | 2026-12-14  | 초안 | `content/notes/AI/nte-002-korean-negation-prefix-tokens-20261210.md`        | `/notes/ai/korean-negation-prefix-tokens`          |
+| 007       | NTE-003 | 노트     | 예상 밖의 검색 토큰은 어느 단계에서 생겼을까                | 2026-12-10  | 2026-12-14  | 초안 | `content/notes/AI/nte-003-trace-unexpected-search-tokens-20261210.md`       | `/notes/ai/trace-unexpected-search-tokens`         |
+| 008       | NTE-004 | 노트     | Kiwi 사용자 사전 점수에 따라 단어 경계가 어떻게 달라질까    | 2026-12-10  | 2026-12-14  | 초안 | `content/notes/AI/nte-004-kiwi-user-dictionary-score-20261210.md`           | `/notes/ai/kiwi-user-dictionary-score`             |
 
 ## 기존 블로그 문서: 원문 작성일·순서 확인 대기
 
