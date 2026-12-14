@@ -2,7 +2,7 @@ import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } fro
 // @ts-ignore
 import script from "./scripts/graph.inline"
 import style from "./styles/graph.scss"
-import { i18n } from "../i18n"
+import { buildGraph, parseDictionary } from "./scripts/graphData"
 import { classNames } from "../util/lang"
 
 export interface D3Config {
@@ -22,6 +22,7 @@ export interface D3Config {
 }
 
 interface GraphOptions {
+  dictionary?: string
   localGraph: Partial<D3Config> | undefined
   globalGraph: Partial<D3Config> | undefined
 }
@@ -60,15 +61,24 @@ const defaultOptions: GraphOptions = {
 }
 
 export default ((opts?: Partial<GraphOptions>) => {
-  const Graph: QuartzComponent = ({ displayClass, cfg }: QuartzComponentProps) => {
+  const dictionary = opts?.dictionary ? parseDictionary(opts.dictionary) : undefined
+  const cache = new WeakMap<QuartzComponentProps["allFiles"], string>()
+  const Graph: QuartzComponent = ({ displayClass, fileData, allFiles }: QuartzComponentProps) => {
     const localGraph = { ...defaultOptions.localGraph, ...opts?.localGraph }
     const globalGraph = { ...defaultOptions.globalGraph, ...opts?.globalGraph }
+    if (fileData.slug === "index") localGraph.depth = -1
+    if (!cache.has(allFiles)) {
+      cache.set(
+        allFiles,
+        JSON.stringify(buildGraph(allFiles, localGraph.removeTags ?? [], dictionary)),
+      )
+    }
     return (
-      <div class={classNames(displayClass, "graph")}>
-        <h3>{i18n(cfg.locale).components.graph.title}</h3>
+      <div class={classNames(displayClass, "graph")} data-topics={cache.get(allFiles)}>
+        <h3>기술 그래프</h3>
         <div class="graph-outer">
           <div class="graph-container" data-cfg={JSON.stringify(localGraph)}></div>
-          <button class="global-graph-icon" aria-label="Global Graph">
+          <button class="global-graph-icon" aria-label="전체 그래프 열기" title="전체 그래프 열기">
             <svg
               version="1.1"
               xmlns="http://www.w3.org/2000/svg"
@@ -95,9 +105,19 @@ export default ((opts?: Partial<GraphOptions>) => {
             </svg>
           </button>
         </div>
-        <div class="global-graph-outer">
-          <div class="global-graph-container" data-cfg={JSON.stringify(globalGraph)}></div>
-        </div>
+        <dialog class="global-graph-outer" aria-label="전체 그래프">
+          <div class="graph-toolbar">
+            <strong>기술 그래프</strong>
+            <button class="graph-close" aria-label="전체 그래프 닫기">
+              ×
+            </button>
+          </div>
+          <div class="graph-body">
+            <div class="global-graph-container" data-cfg={JSON.stringify(globalGraph)}></div>
+            <div class="graph-details" tabindex={-1} aria-live="polite"></div>
+          </div>
+          <div class="graph-legend"></div>
+        </dialog>
       </div>
     )
   }

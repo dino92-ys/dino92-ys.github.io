@@ -12,7 +12,7 @@
 - `content/projects/`: 직접 수행한 프로젝트와 포트폴리오 글
 - `content/blog/`: 기술 글, 학습 회고, 생각 정리
 - `content/notes/`: 주제별 학습 노트
-- `content/templates/`: 발행하지 않는 유형별 템플릿(`project.md`, `blog.md`, `note.md`), 콘텐츠 관리 기준(`content-management.md`), 문서 대장(`content-registry.md`)
+- `content/templates/`: 발행하지 않는 유형별 템플릿(`project.md`, `blog.md`, `note.md`), 콘텐츠 관리 기준(`content-management.md`), 기술 태그 사전(`tag-dictionary.md`), 문서 대장(`content-registry.md`)
 - `quartz.config.ts`: 사이트 제목, 언어, 테마, 플러그인 설정
 - `quartz.layout.ts`: 페이지 구성 요소와 배치
 - `quartz/`: Quartz 본체 코드
@@ -122,6 +122,7 @@ TIL, 개인 프로젝트, 엮은 글의 작성 시점과 공개·회고 절차�
 - 본문은 한국어를 기본으로 하고, 전문 용어는 필요한 경우 영어 원문을 처음 한 번 병기합니다.
 - 불확실한 내용은 `추정` 또는 `확인 필요`로 표시합니다.
 - 새 문서는 유형별 템플릿으로 만들고, 관리 번호·파일명·앞부분 메타데이터(frontmatter)·문서 대장 등록은 `content/templates/content-management.md`를 따릅니다.
+- 새 글과 직접 수정하는 글은 [기술 태그 사전](./content/templates/tag-dictionary.md)에서 기존 표기와 관계를 확인하고 [태그 작성 기준](./content/templates/content-management.md#기술-태그와-지식-그래프)에 따라 본문에서 직접 다룬 주제만 붙입니다. 새 이름과 관계는 근거와 함께 제안하고 작성자가 확인한 항목을 사전에 반영합니다. 공개 전에는 본문의 해시태그가 빌드 결과에 의도치 않게 추가됐는지도 확인합니다.
 - 날짜는 `YYYY-MM-DD` 형식을 사용합니다.
 - 공개 준비가 끝나기 전에는 `draft: true`를 유지합니다.
 - 제목 단계는 문서 제목 이후 `##`부터 순서대로 사용합니다.

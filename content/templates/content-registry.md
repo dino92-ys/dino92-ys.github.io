@@ -14,7 +14,7 @@
 | 001       | PRJ-001 | 프로젝트 | Fashion-MNIST 이미지 분류: CNN으로 10개 의류 클래스 분류    | 2026-09-02  | 2026-09-02  | 초안 | `content/projects/prj-001-fashion-mnist-cnn-20260902/`                      | `/projects/fashion-mnist-cnn`                      |
 | 002       | PRJ-002 | 프로젝트 | Titanic 생존 예측: EDA 기반 특징 공학 실습과 검증 한계      | 2026-09-03  | 2026-09-03  | 초안 | `content/projects/prj-002-titanic-eda-feature-engineering-20260903/`        | `/projects/titanic-eda-feature-engineering`        |
 | 003       | PRJ-003 | 프로젝트 | Spaceship Titanic 이송 예측: 저장된 실행 기록과 재현성 한계 | 2026-09-03  | 2026-09-03  | 초안 | `content/projects/prj-003-spaceship-titanic-transport-prediction-20260903/` | `/projects/spaceship-titanic-transport-prediction` |
-| 004       | PRJ-004 | 프로젝트 | 쿠키 매장의 사전 주문을 출고일별 준비 수량으로 집계하기     | 2026-12-09  | 2026-12-10  | 초안 | `content/projects/prj-004-cookie-order-summary-20261209/`                   | `/projects/cookie-order-summary`                   |
+| 004       | PRJ-004 | 프로젝트 | 쿠키 매장의 사전 주문을 출고일별 준비 수량으로 집계하기     | 2026-12-09  | 2026-12-10  | 공개 | `content/projects/prj-004-cookie-order-summary-20261209/`                   | `/projects/cookie-order-summary`                   |
 | 005       | NTE-001 | 노트     | 색인을 다시 만들었을 때 무엇을 비교할까                     | 2026-12-10  | 2026-12-14  | 공개 | `content/notes/AI/nte-001-compare-rebuilt-index-20261210.md`                | `/notes/ai/compare-rebuilt-index`                  |
 | 006       | NTE-002 | 노트     | 한국어 검색에서 짧은 접두사 하나가 중요한 이유              | 2026-12-10  | 2026-12-14  | 공개 | `content/notes/AI/nte-002-korean-negation-prefix-tokens-20261210.md`        | `/notes/ai/korean-negation-prefix-tokens`          |
 | 007       | NTE-003 | 노트     | 예상 밖의 검색 토큰은 어느 단계에서 생겼을까                | 2026-12-10  | 2026-12-14  | 공개 | `content/notes/AI/nte-003-trace-unexpected-search-tokens-20261210.md`       | `/notes/ai/trace-unexpected-search-tokens`         |
@@ -72,3 +72,8 @@
 | 2026-12-10 | 파일명·폴더명의 관리 번호 위치 정정 | 기존 템플릿과 예시의 번호·주제·날짜 순서를 정확히 설명                                       |
 | 2026-12-11 | 하루 메모로 TID·TIL 정리 방식 추가  | 업무 메모를 한 번 가져와 업무 일지 기입용과 TIL 기입용을 함께 정리                           |
 | 2026-12-11 | 하루 메모 정리 기준 보완            | TID 표의 부모·하위 이슈 행과 결과·근거 칸 작성법, TIL 추가 후보와 원래 항목별 처리 표를 정함 |
+| 2026-12-14 | 기술 태그 기준과 지식 그래프 설계   | 글에 직접 붙일 태그와 개념 간 관계를 구분하고 공개 글의 중복 집계를 방지하기 위함            |
+| 2026-12-14 | 기술 태그 사전 도입                 | [사전](./tag-dictionary.md)에 표기와 근거를 모아 태그 중복과 집계 오류를 예방                |
+| 2026-12-14 | PRJ-004 공개 상태 정정              | 운영 사이트에서 고정 주소의 연결 대상과 실제 본문을 확인해 대장에 반영                       |
+| 2026-12-14 | 기술 태그 사전에 참조 트리 추가     | 위키백과와 분야별 분류표를 대조해 대표 경로를 정하고 여러 분야에서 쓰는 기술을 한 번만 등록  |
+| 2026-12-14 | 기술 분류와 사용 관계 확정          | 작성자가 확인한 분류 11개와 사용 관계 4개로 공개 글을 탐색하도록 기술 그래프에 반영          |

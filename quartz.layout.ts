@@ -1,6 +1,16 @@
+import { readFileSync } from "node:fs"
 import { PageLayout, SharedLayout } from "./quartz/cfg"
 import * as Component from "./quartz/components"
 import type { QuartzPluginData } from "./quartz/plugins/vfile"
+
+const graphOptions = {
+  removeTags: ["TIL", "project"],
+  focusOnHover: true,
+  fontSize: 0.8,
+  repelForce: 2.5,
+  linkDistance: 60,
+  centerForce: 0.3,
+}
 
 export function isProjectArticle({ slug, frontmatter }: QuartzPluginData) {
   return slug?.startsWith("projects/") === true && /^PRJ-\d+$/.test(String(frontmatter?.doc_id))
@@ -63,7 +73,11 @@ export const defaultContentPageLayout: PageLayout = {
     Component.Explorer(),
   ],
   right: [
-    Component.Graph(),
+    Component.Graph({
+      dictionary: readFileSync("content/templates/tag-dictionary.md", "utf8"),
+      localGraph: { ...graphOptions, depth: 2 },
+      globalGraph: { ...graphOptions, enableRadial: false, fontSize: 0.95 },
+    }),
     Component.DesktopOnly(Component.TableOfContents()),
     Component.Backlinks(),
   ],
