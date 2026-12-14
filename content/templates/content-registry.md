@@ -55,7 +55,7 @@
 
 | 표시 제목            | 경로                                | 상태                       |
 | -------------------- | ----------------------------------- | -------------------------- |
-| About Garden         | `content/index.md`                  | 안내 페이지                |
+| About Me             | `content/index.md`                  | 안내 페이지                |
 | 블로그               | `content/blog/index.md`             | 안내 페이지                |
 | 프로젝트 포트폴리오  | `content/projects/index.md`         | 안내 페이지                |
 | AI 용어 및 개념 정리 | `content/notes/AI/index.md`         | 안내 페이지                |

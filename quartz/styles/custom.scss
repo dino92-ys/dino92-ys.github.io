@@ -6,12 +6,13 @@
 //  "데이터를 경작하고 지식을 꽃피우는 공간"
 // ══════════════════════════════════════════════
 
-// ── 배경: 미묘한 도트 패턴 (정원 흙 텍스처 느낌) ──
+// ── 라이트 모드 바깥 배경: 따뜻한 빛에서 옅은 녹색으로 ──
 body {
     background-image: radial-gradient(circle,
             var(--lightgray) 0.5px,
-            transparent 0.5px);
-    background-size: 24px 24px;
+            transparent 0.5px),
+        linear-gradient(155deg, #F5DCD4, var(--light) 45%, #E4F1E6);
+    background-size: 24px 24px, cover;
     background-attachment: fixed;
 }
 
