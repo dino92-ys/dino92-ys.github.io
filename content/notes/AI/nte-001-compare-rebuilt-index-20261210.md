@@ -11,7 +11,7 @@ tags:
   - RAG
   - BM25
   - Embedding
-draft: true
+draft: false
 ---
 
 ## 내가 확인한 것

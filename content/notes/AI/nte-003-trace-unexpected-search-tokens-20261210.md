@@ -10,7 +10,7 @@ tags:
   - TIL
   - BM25
   - Tokenization
-draft: true
+draft: false
 ---
 
 ## 내가 확인한 것
