@@ -9,16 +9,23 @@
 
 ## 신규 기준 적용 문서
 
-| 전체 순번 | 관리 ID | 유형     | 표시 제목                                                   | 최초 작성일 | 최종 수정일 | 상태 | 현재 경로                                                                   | 공개 URL                                           |
-| --------- | ------- | -------- | ----------------------------------------------------------- | ----------- | ----------- | ---- | --------------------------------------------------------------------------- | -------------------------------------------------- |
-| 001       | PRJ-001 | 프로젝트 | Fashion-MNIST 이미지 분류: CNN으로 10개 의류 클래스 분류    | 2026-09-02  | 2026-09-02  | 초안 | `content/projects/prj-001-fashion-mnist-cnn-20260902/`                      | `/projects/fashion-mnist-cnn`                      |
-| 002       | PRJ-002 | 프로젝트 | Titanic 생존 예측: EDA 기반 특징 공학 실습과 검증 한계      | 2026-09-03  | 2026-09-03  | 초안 | `content/projects/prj-002-titanic-eda-feature-engineering-20260903/`        | `/projects/titanic-eda-feature-engineering`        |
-| 003       | PRJ-003 | 프로젝트 | Spaceship Titanic 이송 예측: 저장된 실행 기록과 재현성 한계 | 2026-09-03  | 2026-09-03  | 초안 | `content/projects/prj-003-spaceship-titanic-transport-prediction-20260903/` | `/projects/spaceship-titanic-transport-prediction` |
-| 004       | PRJ-004 | 프로젝트 | 쿠키 매장의 사전 주문을 출고일별 준비 수량으로 집계하기     | 2026-12-09  | 2026-12-10  | 공개 | `content/projects/prj-004-cookie-order-summary-20261209/`                   | `/projects/cookie-order-summary`                   |
-| 005       | NTE-001 | 노트     | 색인을 다시 만들었을 때 무엇을 비교할까                     | 2026-12-10  | 2026-12-14  | 공개 | `content/notes/AI/nte-001-compare-rebuilt-index-20261210.md`                | `/notes/ai/compare-rebuilt-index`                  |
-| 006       | NTE-002 | 노트     | 한국어 검색에서 짧은 접두사 하나가 중요한 이유              | 2026-12-10  | 2026-12-14  | 공개 | `content/notes/AI/nte-002-korean-negation-prefix-tokens-20261210.md`        | `/notes/ai/korean-negation-prefix-tokens`          |
-| 007       | NTE-003 | 노트     | 예상 밖의 검색 토큰은 어느 단계에서 생겼을까                | 2026-12-10  | 2026-12-14  | 공개 | `content/notes/AI/nte-003-trace-unexpected-search-tokens-20261210.md`       | `/notes/ai/trace-unexpected-search-tokens`         |
-| 008       | NTE-004 | 노트     | Kiwi 사용자 사전 점수에 따라 단어 경계가 어떻게 달라질까    | 2026-12-10  | 2026-12-14  | 공개 | `content/notes/AI/nte-004-kiwi-user-dictionary-score-20261210.md`           | `/notes/ai/kiwi-user-dictionary-score`             |
+| 전체 순번 | 관리 ID | 유형     | 표시 제목                                                        | 최초 작성일 | 최종 수정일 | 상태 | 현재 경로                                                                   | 공개 URL                                           |
+| --------- | ------- | -------- | ---------------------------------------------------------------- | ----------- | ----------- | ---- | --------------------------------------------------------------------------- | -------------------------------------------------- |
+| 001       | PRJ-001 | 프로젝트 | Fashion-MNIST 이미지 분류: CNN으로 10개 의류 클래스 분류         | 2026-09-02  | 2026-09-02  | 초안 | `content/projects/prj-001-fashion-mnist-cnn-20260902/`                      | `/projects/fashion-mnist-cnn`                      |
+| 002       | PRJ-002 | 프로젝트 | Titanic 생존 예측: EDA 기반 특징 공학 실습과 검증 한계           | 2026-09-03  | 2026-09-03  | 초안 | `content/projects/prj-002-titanic-eda-feature-engineering-20260903/`        | `/projects/titanic-eda-feature-engineering`        |
+| 003       | PRJ-003 | 프로젝트 | Spaceship Titanic 이송 예측: 저장된 실행 기록과 재현성 한계      | 2026-09-03  | 2026-09-03  | 초안 | `content/projects/prj-003-spaceship-titanic-transport-prediction-20260903/` | `/projects/spaceship-titanic-transport-prediction` |
+| 004       | PRJ-004 | 프로젝트 | 쿠키 매장의 사전 주문을 출고일별 준비 수량으로 집계하기          | 2026-12-09  | 2026-12-10  | 공개 | `content/projects/prj-004-cookie-order-summary-20261209/`                   | `/projects/cookie-order-summary`                   |
+| 005       | NTE-001 | 노트     | 색인을 다시 만들었을 때 무엇을 비교할까                          | 2026-12-10  | 2026-12-14  | 공개 | `content/notes/AI/nte-001-compare-rebuilt-index-20261210.md`                | `/notes/ai/compare-rebuilt-index`                  |
+| 006       | NTE-002 | 노트     | 한국어 검색에서 짧은 접두사 하나가 중요한 이유                   | 2026-12-10  | 2026-12-14  | 공개 | `content/notes/AI/nte-002-korean-negation-prefix-tokens-20261210.md`        | `/notes/ai/korean-negation-prefix-tokens`          |
+| 007       | NTE-003 | 노트     | 예상 밖의 검색 토큰은 어느 단계에서 생겼을까                     | 2026-12-10  | 2026-12-14  | 공개 | `content/notes/AI/nte-003-trace-unexpected-search-tokens-20261210.md`       | `/notes/ai/trace-unexpected-search-tokens`         |
+| 008       | NTE-004 | 노트     | Kiwi 사용자 사전 점수에 따라 단어 경계가 어떻게 달라질까         | 2026-12-10  | 2026-12-14  | 공개 | `content/notes/AI/nte-004-kiwi-user-dictionary-score-20261210.md`           | `/notes/ai/kiwi-user-dictionary-score`             |
+| 009       | NTE-005 | 노트     | 평가 기준을 통과한 것과 실제 적용한 것은 별개였다                | 2026-12-15  | 2026-12-15  | 초안 | `content/notes/AI/nte-005-retrieval-adoption-20261215.md`                   | `/notes/ai/retrieval-adoption`                     |
+| 010       | NTE-006 | 노트     | 한 검색 방식의 점수를 다른 방식에도 잘못 옮겼다                  | 2026-12-15  | 2026-12-15  | 초안 | `content/notes/AI/nte-006-misattributed-search-score-20261215.md`           | `/notes/ai/misattributed-search-score`             |
+| 011       | NTE-007 | 노트     | 검색 정답 세트와 답변 비교 문항을 따로 정리한 이유               | 2026-12-15  | 2026-12-15  | 초안 | `content/notes/AI/nte-007-retrieval-and-answer-evaluation-20261215.md`      | `/notes/ai/retrieval-and-answer-evaluation`        |
+| 012       | NTE-008 | 노트     | 같은 질문으로 검색을 평가할 때 색인도 함께 확인했다              | 2026-12-15  | 2026-12-15  | 초안 | `content/notes/AI/nte-008-same-queries-different-indexes-20261215.md`       | `/notes/ai/same-queries-different-indexes`         |
+| 013       | NTE-009 | 노트     | 부트스트랩 신뢰구간을 읽을 때는 표본을 다시 뽑는 단위를 확인했다 | 2026-12-15  | 2026-12-15  | 초안 | `content/notes/math-stats/nte-009-bootstrap-sampling-unit-20261215.md`      | `/notes/math-stats/bootstrap-sampling-unit`        |
+| 014       | NTE-010 | 노트     | 평가용 질문은 실제 사용자의 질문을 얼마나 대표할까               | 2026-12-15  | 2026-12-15  | 초안 | `content/notes/AI/nte-010-representative-queries-20261215.md`               | `/notes/ai/representative-queries`                 |
+| 015       | NTE-011 | 노트     | 검색 평가에서 천장 효과가 나타나는 이유는 무엇일까               | 2026-12-15  | 2026-12-15  | 초안 | `content/notes/AI/nte-011-retrieval-ceiling-effect-20261215.md`             | `/notes/ai/retrieval-ceiling-effect`               |
 
 ## 기존 블로그 문서: 원문 작성일·순서 확인 대기
 
