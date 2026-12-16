@@ -1,0 +1,228 @@
+.garden-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 23px;
+  color: var(--dark);
+  font: 600 clamp(18px, 1.8vw, 21px)/1.2 var(--titleFont);
+  letter-spacing: -0.045em;
+  text-align: center;
+  svg {
+    display: block;
+    width: 80px;
+    flex: none;
+    color: var(--ink);
+  }
+  .daisy-small {
+    display: none;
+    > path:first-child {
+      stroke: var(--ink);
+    }
+    > path:last-child {
+      fill: var(--ink);
+    }
+  }
+  .daisy-center {
+    fill: var(--brass);
+  }
+  :root[saved-theme="dark"] & .daisy-petals {
+    stroke: #1e4236;
+  }
+}
+
+.garden-menu,
+#garden-nav button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+  letter-spacing: inherit;
+}
+.garden-menu {
+  display: none;
+}
+#garden-nav {
+  display: grid;
+  gap: 5px;
+  margin: 22px 0 14px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 22px;
+}
+#garden-nav :is(a, button),
+.sidebar.left .darkmode {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 40px;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 4px;
+  box-sizing: border-box;
+  color: var(--darkgray);
+  svg {
+    color: var(--muted);
+  }
+  &:hover {
+    background: color-mix(in srgb, var(--highlight) 65%, transparent);
+    color: var(--secondary);
+  }
+  &[aria-current] {
+    color: var(--secondary);
+    font-weight: 700;
+    background: var(--highlight);
+    box-shadow: inset 3px 0 var(--secondary);
+    svg {
+      color: inherit;
+    }
+  }
+}
+
+.sidebar.left {
+  .darkmode {
+    color: var(--muted);
+  }
+  #garden-nav .readermode {
+    width: 100%;
+    min-height: 40px;
+    font: 500 14px var(--bodyFont);
+    text-align: left;
+    padding-left: 41px;
+    color: var(--muted);
+    svg {
+      left: 12px;
+      width: 17px;
+      fill: currentColor;
+      stroke: currentColor;
+    }
+    &::after {
+      content: "읽기 모드";
+    }
+  }
+  .search {
+    min-width: 0;
+    flex-grow: 0;
+    .search-button {
+      background: var(--paper);
+      height: 37px;
+      padding: 0 10px;
+      gap: 9px;
+      border-color: var(--twig);
+      font-size: 13px;
+      p {
+        margin: 0;
+      }
+      svg {
+        margin: 0;
+        width: 16px;
+        min-width: 16px;
+      }
+      kbd {
+        margin-left: auto;
+        padding: 0 6px;
+        font: 12px/18px var(--bodyFont);
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        color: var(--muted);
+      }
+    }
+  }
+}
+.search-container.active {
+  background: rgba(16, 27, 25, 0.28);
+  .search-space > .search-bar {
+    font-size: 16px;
+  }
+}
+:root[reader-mode="on"] .sidebar {
+  &:focus-within,
+  &:has(.search-container.active, dialog[open]) {
+    opacity: 1;
+  }
+}
+:root[reader-mode="on"] #garden-nav .readermode {
+  color: var(--secondary);
+  background: var(--highlight);
+}
+@media (width < 850px) {
+  .garden-brand {
+    flex-direction: row;
+    padding: 0;
+    margin-right: auto;
+    gap: 7px;
+    font-size: clamp(16px, 4.8vw, 20px);
+    white-space: nowrap;
+    .daisy-seal {
+      display: none;
+    }
+    .daisy-small {
+      display: block;
+      width: 29px;
+    }
+  }
+  .garden-menu {
+    display: grid;
+    place-items: center;
+    order: -1;
+    min-width: 44px;
+    height: 44px;
+    svg {
+      width: 20px;
+      height: 20px;
+    }
+  }
+  #garden-nav {
+    position: absolute;
+    inset: 100% 0 auto;
+    background: var(--wash);
+    border-block: 1px solid var(--line);
+    margin: 0;
+    padding: 12px var(--gutter);
+    max-height: calc(100dvh - 90px);
+    overflow-y: auto;
+    box-shadow: 0 8px 14px rgba(16, 27, 25, 0.07);
+    a,
+    button {
+      min-height: 44px;
+    }
+  }
+  .garden-menu[aria-expanded="false"] + #garden-nav {
+    display: none;
+  }
+  .sidebar.left {
+    .darkmode,
+    .search .search-button {
+      justify-content: center;
+      min-width: 44px;
+      height: 44px;
+      padding: 0;
+      background: none;
+      border: none;
+      svg {
+        width: 19px;
+        height: 19px;
+      }
+    }
+    .search {
+      flex: none;
+    }
+    .search-button :is(kbd, p) {
+      display: none;
+    }
+    .darkmode span span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+  :root[reader-mode="on"] .sidebar.left {
+    opacity: 1;
+  }
+  :root[reader-mode="on"] .page > #quartz-body:not(:has(dialog[open])) .sidebar.right {
+    display: none;
+  }
+}

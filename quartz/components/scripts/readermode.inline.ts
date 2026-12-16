@@ -8,18 +8,22 @@ const emitReaderModeChangeEvent = (mode: "on" | "off") => {
 }
 
 document.addEventListener("nav", () => {
+  const buttons = document.getElementsByClassName("readermode")
+  const renderMode = () => {
+    const enabled = isReaderMode && buttons.length > 0
+    document.documentElement.setAttribute("reader-mode", enabled ? "on" : "off")
+    for (const button of buttons) button.setAttribute("aria-pressed", String(enabled))
+  }
   const switchReaderMode = () => {
     isReaderMode = !isReaderMode
-    const newMode = isReaderMode ? "on" : "off"
-    document.documentElement.setAttribute("reader-mode", newMode)
-    emitReaderModeChangeEvent(newMode)
+    renderMode()
+    emitReaderModeChangeEvent(isReaderMode ? "on" : "off")
   }
 
-  for (const readerModeButton of document.getElementsByClassName("readermode")) {
+  for (const readerModeButton of buttons) {
     readerModeButton.addEventListener("click", switchReaderMode)
     window.addCleanup(() => readerModeButton.removeEventListener("click", switchReaderMode))
   }
 
-  // Set initial state
-  document.documentElement.setAttribute("reader-mode", isReaderMode ? "on" : "off")
+  renderMode()
 })

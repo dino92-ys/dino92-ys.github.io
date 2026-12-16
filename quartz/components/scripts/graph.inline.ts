@@ -45,7 +45,7 @@ function neighbourhood(data: TopicGraph, slug: FullSlug, depth: number) {
 
 function draw(
   el: HTMLElement,
-  data: TopicGraph,
+  graph: TopicGraph,
   slug: FullSlug,
   expanded: boolean,
   choose: (n: Topic) => void,
@@ -55,7 +55,6 @@ function draw(
     height = el.clientHeight
   if (!width || !height) return
   const cfg: D3Config = JSON.parse(el.dataset.cfg!)
-  const graph = neighbourhood(data, slug, cfg.depth)
   if (!graph.nodes.length) {
     el.textContent = "공개된 기술 태그가 없습니다."
     return
@@ -67,8 +66,10 @@ function draw(
     source: byId.get(l.from)!,
     target: byId.get(l.to)!,
   }))
+  const compact = !expanded || Math.min(width, height) < 350
+  const fontSize = compact ? Math.min(12, cfg.fontSize * 15) : cfg.fontSize * 15
   const radius = (n: Topic) =>
-    (expanded ? 6 : 4) + Math.min(10, Math.sqrt(n.articles.length) * (expanded ? 3 : 2))
+    (compact ? 4 : 6) + Math.min(10, Math.sqrt(n.articles.length) * (compact ? 2 : 3))
   const sim = forceSimulation(points)
     .force("repel", forceManyBody().strength(-100 * cfg.repelForce))
     .force("link", forceLink<Point, (typeof edges)[number]>(edges).distance(cfg.linkDistance))
@@ -82,11 +83,11 @@ function draw(
     const values = points.map((p) => p[axis]!)
     const min = Math.min(...values),
       max = Math.max(...values)
-    const scale = Math.min((size - 2 * pad) / Math.max(1, max - min), expanded ? 3 : 1.2)
+    const scale = Math.min(Math.max(0, size - 2 * pad) / Math.max(1, max - min), expanded ? 3 : 1.2)
     for (const p of points) p[axis] = size / 2 + (p[axis]! - (min + max) / 2) * scale
   }
-  fit("x", width, expanded ? 42 : 20)
-  fit("y", height, expanded ? 42 : 24)
+  fit("x", width, compact ? 20 : 42)
+  fit("y", height, compact ? 24 : 42)
   const svg = select(el)
     .append("svg")
     .attr("width", width)
@@ -98,7 +99,7 @@ function draw(
     .selectAll("line")
     .data(edges)
     .join("line")
-    .attr("stroke-width", (e) => 1 + Math.min(4, e.count * 0.75))
+    .attr("stroke-width", (e) => 1.15 + Math.min(1.5, e.count * 0.25))
     .attr("stroke-dasharray", (e) =>
       e.relations.some((r) => r.kind === "category") ? null : e.relations.length ? "5 3" : "1 4",
     )
@@ -111,12 +112,19 @@ function draw(
     .attr("role", "button")
     .attr("tabindex", 0)
     .attr("aria-label", label)
+    .attr("aria-haspopup", expanded ? null : "dialog")
     .attr("data-topic", (p) => p.id)
+    .classed("mentioned", (p) => !expanded && p.articles.includes(slug))
     .style("color", (n) => color(n.group))
   nodes
     .append("circle")
-    .attr("r", (n) => Math.max(12, radius(n) + 4))
+    .attr("r", (n) => Math.max(compact ? 13 : 20, radius(n) + 5))
     .attr("fill", "transparent")
+  nodes
+    .append("circle")
+    .attr("class", "topic-ring")
+    .attr("r", (n) => radius(n) + 4)
+    .attr("fill", "var(--graph-surface)")
   nodes
     .append("circle")
     .attr("class", "topic-dot")
@@ -125,7 +133,7 @@ function draw(
   nodes
     .append("text")
     .text((n) => n.id)
-    .attr("font-size", cfg.fontSize * 15)
+    .attr("font-size", fontSize)
     .attr("text-anchor", "middle")
     .attr("dominant-baseline", "central")
     .attr("font-weight", (n) => (n.articles.includes(slug) || n.articles.length ? "700" : "500"))
@@ -140,16 +148,16 @@ function draw(
       .attr("x2", (l) => l.target.x!)
       .attr("y2", (l) => l.target.y!)
     nodes.attr("transform", (p) => "translate(" + p.x + "," + p.y + ")")
-    const boxes = points.map((n) => ({ x: n.x!, y: n.y!, w: radius(n) + 2, h: radius(n) + 2 }))
+    const boxes = points.map((n) => ({ x: n.x!, y: n.y!, w: radius(n) + 3, h: radius(n) + 3 }))
     const order = nodes.sort((a, b) => b.articles.length - a.articles.length).nodes()
     for (const item of order) {
       const n = select<SVGGElement, Point>(item).datum()
       const text = item.querySelector("text")!
       const w = text.getComputedTextLength() / 2 + 1,
-        h = cfg.fontSize * 8.5
+        h = fontSize * 0.57
       const x = n.x!,
         y = n.y!,
-        r = radius(n) + 4
+        r = radius(n) + 6
       const left = Math.max(w + 2, Math.min(width - w - 2, x))
       const options = [
         [left, y + r + h],
@@ -172,7 +180,7 @@ function draw(
       const [a, b] = slot ?? options[0]
       text.setAttribute("x", String(a - x))
       text.setAttribute("y", String(b - y))
-      text.style.visibility = slot || expanded || transform.k > 1.3 ? "visible" : "hidden"
+      text.style.visibility = slot || !compact || transform.k > 1.3 ? "visible" : "hidden"
       if (slot) boxes.push({ x: a, y: b, w, h })
     }
   }
@@ -227,16 +235,19 @@ function draw(
   layout()
 }
 
-document.addEventListener("nav", async (e: CustomEventMap["nav"]) => {
+document.addEventListener("nav", (e: CustomEventMap["nav"]) => {
   const slug = e.detail.url
   for (const root of document.querySelectorAll<HTMLElement>(".graph[data-topics]")) {
     const data: TopicGraph = JSON.parse(root.dataset.topics!)
     const local = root.querySelector<HTMLElement>(".graph-container")!
     const dialog = root.querySelector<HTMLDialogElement>(".global-graph-outer")!
     const global = dialog.querySelector<HTMLElement>(".global-graph-container")!
+    const localData = neighbourhood(data, slug, JSON.parse(local.dataset.cfg!).depth)
+    const globalData = neighbourhood(data, slug, JSON.parse(global.dataset.cfg!).depth)
     const panel = dialog.querySelector<HTMLElement>(".graph-details")!
     const legend = dialog.querySelector<HTMLElement>(".graph-legend")!
     const open = root.querySelector<HTMLButtonElement>(".global-graph-icon")!
+    const menu = document.querySelectorAll<HTMLButtonElement>("[data-open-graph]")
     const close = dialog.querySelector<HTMLButtonElement>(".graph-close")!
     const topics = new Map(data.nodes.map((n) => [n.id, n]))
     function add<K extends keyof HTMLElementTagNameMap>(parent: Element, kind: K, text: string) {
@@ -245,15 +256,20 @@ document.addEventListener("nav", async (e: CustomEventMap["nav"]) => {
       parent.append(child)
       return child
     }
-    legend.replaceChildren()
-    for (const field of new Set(data.nodes.map((n) => n.group))) {
-      const badge = add(legend, "span", fields.get(field) ?? field)
-      badge.style.setProperty("--dot", color(field))
+    function renderKey(key: HTMLElement, graph: TopicGraph) {
+      key.replaceChildren()
+      for (const field of new Set(graph.nodes.map((n) => n.group))) {
+        const label = field === "AI" && key !== legend ? "AI" : (fields.get(field) ?? field)
+        const badge = add(key, "span", label)
+        badge.style.setProperty("--dot", color(field))
+      }
     }
-    add(legend, "small", "실선 분류 · 파선 사용 · 점선 공동 등장")
+    renderKey(root.querySelector<HTMLElement>(".graph-key")!, localData)
+    renderKey(legend, globalData)
+    if (globalData.links.length) add(legend, "small", "실선 분류 · 파선 사용 · 점선 공동 등장")
     function mark() {
       for (const node of global.querySelectorAll<SVGGElement>("[data-topic]")) {
-        node.classList.toggle("selected", node.dataset.topic === panel.dataset.selected)
+        node.setAttribute("aria-pressed", String(node.dataset.topic === panel.dataset.selected))
       }
     }
     async function details(n: Topic) {
@@ -335,14 +351,23 @@ document.addEventListener("nav", async (e: CustomEventMap["nav"]) => {
     const sizes = new ResizeObserver((entries) => {
       for (const entry of entries) {
         const el = entry.target as HTMLElement
-        draw(el, data, slug, el === global, show)
+        draw(el, el === global ? globalData : localData, slug, el === global, show)
         mark()
       }
     })
     sizes.observe(local)
     sizes.observe(global)
-    open.onclick = () => show()
+    const showAll = () => show()
+    open.onclick = showAll
+    for (const button of menu) button.addEventListener("click", showAll)
     close.onclick = () => dialog.close()
+    // 검색창 등의 문서 수준 Esc 처리기가 네이티브 dialog 닫기를 취소하지 않도록 한다.
+    dialog.onkeydown = (event) => {
+      if (event.key !== "Escape") return
+      event.preventDefault()
+      event.stopPropagation()
+      dialog.close()
+    }
     dialog.onclick = (event) => {
       if (event.target !== dialog) return
       const b = dialog.getBoundingClientRect()
@@ -365,6 +390,7 @@ document.addEventListener("nav", async (e: CustomEventMap["nav"]) => {
     window.addCleanup(() => {
       sizes.disconnect()
       if (dialog.open) dialog.close()
+      for (const button of menu) button.removeEventListener("click", showAll)
       document.removeEventListener("keydown", shortcut)
     })
   }

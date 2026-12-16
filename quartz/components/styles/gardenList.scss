@@ -1,0 +1,228 @@
+.garden-directory {
+  margin-bottom: 26px;
+}
+
+.garden-heading {
+  padding-bottom: 20px;
+
+  h1 {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 10px 0 0;
+    font: 700 clamp(26px, 4vw, 32px) / 1.34 var(--headerFont);
+    letter-spacing: -0.04em;
+    overflow-wrap: anywhere;
+  }
+
+  h1 span {
+    font: 400 14px / 1.5 var(--bodyFont);
+    letter-spacing: -0.02em;
+    color: var(--muted);
+  }
+}
+
+.garden-back,
+.garden-topics strong + span,
+.garden-list .read-project {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+}
+
+.garden-back {
+  margin-bottom: 24px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.garden-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(16px, 3vw, 22px);
+  border-bottom: 1px solid var(--line);
+
+  a {
+    margin-bottom: -1px;
+    padding: 10px 0;
+    color: var(--muted);
+    font: 400 14px / 24px var(--bodyFont);
+  }
+
+  a[aria-current] {
+    color: var(--secondary);
+    font-weight: 600;
+    border-bottom: 2px solid currentColor;
+  }
+}
+
+.garden-list,
+.garden-topics {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.garden-list {
+  > li {
+    position: relative;
+    padding: 17px 0;
+    overflow-wrap: anywhere;
+  }
+
+  > li + li {
+    border-top: 1px solid var(--line);
+  }
+
+  h2,
+  h3 {
+    margin: 0;
+    font: 600 clamp(17px, 2vw, 19px) / 1.49 var(--headerFont);
+    letter-spacing: -0.035em;
+  }
+
+  h3 {
+    font-size: clamp(17px, 2vw, 18px);
+  }
+
+  a.internal {
+    background: none;
+    padding: 0;
+    margin: 0;
+    color: inherit;
+    font: inherit;
+    overflow-wrap: anywhere;
+  }
+
+  // 행 전체는 글로 연결하되 각 태그의 링크는 별도로 선택할 수 있게 합니다.
+  :is(h2, h3) a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .recent-excerpt {
+    margin: 6px 0 0;
+    font-size: 14px;
+    line-height: 1.72;
+    color: var(--muted);
+  }
+}
+
+.garden-byline {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+  letter-spacing: 0;
+
+  time {
+    font: 500 12.5px / 1.5 var(--headerFont);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.015em;
+  }
+
+  .byline-dot {
+    width: 3px;
+    height: 3px;
+    background: currentColor;
+    border-radius: 50%;
+  }
+
+  a.internal.tag-link {
+    position: relative;
+    color: var(--secondary);
+    background: none;
+    padding: 0;
+    margin: 0;
+    font-weight: 500;
+    line-height: 24px;
+    overflow-wrap: anywhere;
+  }
+}
+
+.garden-list.project-list {
+  > li {
+    padding: 28px 0 30px;
+    border-top: 1px solid var(--line);
+  }
+
+  h2 {
+    max-width: 690px;
+    font: 700 clamp(22px, 3vw, 25px) / 1.4 var(--headerFont);
+    text-wrap: balance;
+  }
+
+  .recent-excerpt {
+    margin-top: 13px;
+    max-width: 38em;
+    font-size: 15px;
+    text-wrap: balance;
+    color: var(--darkgray);
+  }
+
+  .garden-byline {
+    margin-top: 17px;
+  }
+
+  .read-project {
+    margin-top: 16px;
+    font-size: 14px;
+    color: var(--secondary);
+  }
+}
+
+.garden-topics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 38px;
+
+  > li > a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 1px solid var(--line);
+    padding: 19px 0;
+    color: var(--dark);
+    overflow-wrap: anywhere;
+  }
+
+  strong {
+    font: 600 17px / 1.5 var(--bodyFont);
+  }
+
+  strong > span {
+    color: var(--muted);
+    margin-right: 4px;
+  }
+
+  strong + span {
+    flex: none;
+    color: var(--muted);
+    font: 400 13px / 1.5 var(--bodyFont);
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (max-width: 650px) {
+    grid-template-columns: 1fr;
+    > li > a {
+      padding: 15px 0;
+    }
+  }
+}
+
+.garden-list a.internal:hover,
+.garden-byline a.internal:hover,
+.garden-topics > li > a:hover,
+.garden-back:hover,
+.garden-filters a:not([aria-current]):hover {
+  color: var(--secondary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

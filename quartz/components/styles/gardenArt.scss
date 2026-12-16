@@ -1,0 +1,301 @@
+.garden-scene {
+  position: relative;
+  justify-self: end;
+  align-self: end;
+  width: min(100%, 420px);
+
+  @media (width < 650px) {
+    width: min(100%, 225px);
+  }
+}
+
+.garden-picture {
+  display: block;
+  width: 100%;
+  height: auto;
+
+  --binding: #122f28;
+  --cloth: #245044;
+  --pencil: #d29b50;
+  --leaves: #f7f1df;
+  --deep-fern: #254f3e;
+  --wash-back: #f0f3ee;
+  --wash-leaf: #d0ded3;
+  --bank: #b4c9b5;
+  --grass-pale: #dbe2ca;
+  --mint: #8fae95;
+  --greenery: #547e68;
+  --stem: #375f4d;
+  --leaf-rib: #d5e4ca;
+  --daisy: #fffdf4;
+  --petal-edge: #c9bb92;
+  --gold: #c38332;
+  --pollen: #f2bf58;
+  --glint: #ffdda1;
+  --gleam: #dbe7ce;
+  --wing: #f6bd6e;
+  --rim: #925b34;
+
+  :root[saved-theme="dark"] & {
+    --binding: #0e221d;
+    --cloth: #376153;
+    --pencil: #c69049;
+    --leaves: #e4dac2;
+    --deep-fern: #427762;
+    --wash-back: #22342e;
+    --wash-leaf: #395144;
+    --bank: #3c594a;
+    --grass-pale: #556e55;
+    --mint: #638469;
+    --greenery: #82a487;
+    --stem: #95b498;
+    --leaf-rib: #c2d7ad;
+    --daisy: #f3ebd3;
+    --petal-edge: #bbad86;
+    --gold: #ba8034;
+    --pollen: #eabb66;
+    --glint: #ecc995;
+    --gleam: #abcbb3;
+    --wing: #ffc675;
+    --rim: #bd8357;
+  }
+
+  .butterfly {
+    transform: rotate(-19deg);
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: dino-gold 20s -4.5s ease-in-out infinite;
+
+      .flutter {
+        animation: dino-flutter 3.2s -3s ease-in-out infinite;
+      }
+    }
+  }
+}
+
+@keyframes dino-gold {
+  0%,
+  10%,
+  98%,
+  100% {
+    transform: translate(0, 0) rotate(-19deg);
+  }
+  21% {
+    transform: translate(-8px, -38px) rotate(-14deg);
+  }
+  30% {
+    transform: translate(17px, -70px) rotate(23deg);
+  }
+  43% {
+    transform: translate(53px, -58px) rotate(37deg);
+  }
+  54% {
+    transform: translate(49px, -23px) rotate(12deg);
+  }
+  65% {
+    transform: translate(27px, -39px) rotate(-33deg);
+  }
+  79% {
+    transform: translate(-23px, -60px) rotate(-24deg);
+  }
+  89% {
+    transform: translate(-26px, -26px) rotate(8deg);
+  }
+}
+@keyframes dino-flutter {
+  0%,
+  13%,
+  26%,
+  42%,
+  53%,
+  68%,
+  79%,
+  100% {
+    transform: scaleX(1);
+  }
+  6%,
+  33%,
+  59%,
+  74% {
+    transform: translateY(-1px) scaleX(0.43);
+  }
+  19%,
+  47% {
+    transform: translateY(-1.4px) scaleX(0.56);
+  }
+  91% {
+    transform: scaleX(0.84);
+  }
+}
+
+.dino-message {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  summary {
+    position: absolute;
+    right: 13%;
+    bottom: 12%;
+    width: 34%;
+    height: 67%;
+    border-radius: 50%;
+    pointer-events: auto;
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--secondary);
+      outline-offset: 3px;
+    }
+  }
+
+  span {
+    position: absolute;
+    right: 8%;
+    bottom: 83%;
+    padding: 7px 14px;
+    border-radius: 18px;
+    border: 1px solid var(--line);
+    color: var(--secondary);
+    background: var(--wash);
+    font-size: clamp(12px, 1.1vw, 14px);
+    font-weight: 500;
+    line-height: 1.45;
+    white-space: nowrap;
+    box-shadow: 0 3px 10px #132d2110;
+
+    &::after {
+      content: "";
+      position: absolute;
+      right: 32%;
+      bottom: -5px;
+      width: 9px;
+      height: 9px;
+      background: var(--wash);
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      transform: rotate(45deg);
+    }
+  }
+
+  @media (width < 650px) {
+    span {
+      right: 68%;
+      bottom: 40%;
+      width: 105px;
+      padding: 6px 5px;
+      border-radius: 10px;
+      text-align: center;
+      white-space: normal;
+      text-wrap: balance;
+      word-break: keep-all;
+
+      &::after {
+        right: -6px;
+        top: 44%;
+        transform: rotate(-45deg);
+      }
+    }
+  }
+}
+
+@media (width < 650px) {
+  .garden-scene:has(details[open]) .butterfly {
+    visibility: hidden;
+  }
+}
+
+img.cookie-art {
+  width: min(100%, 135px);
+  height: auto;
+  margin: 0;
+  align-self: center;
+
+  @media (width < 650px) {
+    display: none;
+  }
+}
+
+article.garden-lost {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: clamp(46px, 9vh, 90px) 0;
+
+  .lost-code {
+    color: var(--secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: min(100%, 490px);
+    font: 600 clamp(82px, 32vw, 197px) / 1 var(--titleFont);
+    letter-spacing: -0.06em;
+    margin-bottom: 30px;
+
+    span {
+      padding-bottom: 0.12em;
+    }
+  }
+
+  .lost-portrait {
+    overflow: hidden;
+    background: #fffef1;
+    border: 2px solid var(--secondary);
+    border-radius: 50%;
+    width: 38%;
+    aspect-ratio: 1;
+    flex: none;
+    position: relative;
+    margin-inline: 3% 1%;
+
+    img {
+      display: block;
+      position: absolute;
+      width: 137%;
+      max-width: none;
+      height: auto;
+      left: -25%;
+      top: 0;
+      margin: 0;
+      mix-blend-mode: multiply;
+    }
+  }
+
+  h1 {
+    margin: 0 0 12px;
+    font-size: clamp(22px, 3.2vw, 33px);
+    word-break: keep-all;
+  }
+
+  p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.75;
+    text-wrap: balance;
+  }
+
+  a {
+    margin-top: 27px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border-radius: 8px;
+    background: var(--secondary);
+    color: var(--light);
+    font-weight: 500;
+    font-size: 14px;
+
+    &:hover {
+      background: var(--dark);
+    }
+  }
+}
