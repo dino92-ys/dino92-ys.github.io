@@ -26,6 +26,13 @@
 | 013       | NTE-009 | 노트     | 부트스트랩 신뢰구간을 읽을 때는 표본을 다시 뽑는 단위를 확인했다 | 2026-12-15  | 2026-12-15  | 공개 | `content/notes/math-stats/nte-009-bootstrap-sampling-unit-20261215.md`      | `/notes/math-stats/bootstrap-sampling-unit`        |
 | 014       | NTE-010 | 노트     | 평가용 질문은 실제 사용자의 질문을 얼마나 대표할까               | 2026-12-15  | 2026-12-15  | 공개 | `content/notes/AI/nte-010-representative-queries-20261215.md`               | `/notes/ai/representative-queries`                 |
 | 015       | NTE-011 | 노트     | 검색 평가에서 천장 효과가 나타나는 이유는 무엇일까               | 2026-12-15  | 2026-12-15  | 공개 | `content/notes/AI/nte-011-retrieval-ceiling-effect-20261215.md`             | `/notes/ai/retrieval-ceiling-effect`               |
+| 016       | NTE-012 | 노트     | 하위 이슈는 결과물이 남는 단위로 나눴다                          | 2026-12-16  | 2026-12-16  | 초안 | `content/notes/tools/nte-012-issue-deliverables-20261216.md`                | `/notes/tools/issue-deliverables`                  |
+| 017       | NTE-013 | 노트     | 검색 과정을 설명할 때 색인을 먼저 소개하는 이유                  | 2026-12-16  | 2026-12-16  | 초안 | `content/notes/AI/nte-013-explain-index-first-20261216.md`                  | `/notes/ai/explain-index-first`                    |
+| 018       | NTE-014 | 노트     | 청킹과 토큰화, 임베딩은 각각 무엇을 정할까                       | 2026-12-16  | 2026-12-16  | 초안 | `content/notes/AI/nte-014-chunk-token-embedding-20261216.md`                | `/notes/ai/chunk-token-embedding`                  |
+| 019       | NTE-015 | 노트     | 청크와 벡터의 행 수가 같아도 순서는 따로 확인해야 한다           | 2026-12-16  | 2026-12-16  | 초안 | `content/notes/AI/nte-015-vector-row-order-20261216.md`                     | `/notes/ai/vector-row-order`                       |
+| 020       | NTE-016 | 노트     | 임베딩 입력의 토큰 제한과 프롬프트 근거의 글자 수 제한은 다르다  | 2026-12-16  | 2026-12-16  | 초안 | `content/notes/AI/nte-016-embedding-prompt-limits-20261216.md`              | `/notes/ai/embedding-prompt-limits`                |
+| 021       | NTE-017 | 노트     | LLM 답변에 사용할 숫자를 코드로 계산하는 이유                    | 2026-12-16  | 2026-12-16  | 초안 | `content/notes/AI/nte-017-llm-number-calculation-20261216.md`               | `/notes/ai/llm-number-calculation`                 |
+| 022       | NTE-018 | 노트     | 형태소 분석만으로 같은 의미의 단어를 함께 검색할 수 있을까       | 2026-12-16  | 2026-12-16  | 초안 | `content/notes/AI/nte-018-morphology-synonyms-20261216.md`                  | `/notes/ai/morphology-synonyms`                    |
 
 ## 기존 블로그 문서: 원문 작성일·순서 확인 대기
 
