@@ -1,6 +1,7 @@
 import { FullSlug, resolveRelative, simplifySlug } from "../../util/path"
 import { GardenHeading, GardenList, isDirectoryEntry, isProjectArticle } from "../GardenList"
 import { byDateAndAlphabetical, SortFn } from "../PageList"
+import { LearningIndex } from "../Learning"
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "../types"
 
 interface FolderContentOptions {
@@ -27,6 +28,7 @@ export default ((opts?: Partial<FolderContentOptions>) => {
   }: QuartzComponentProps) => {
     const slug = fileData.slug!
     const folder = simplifySlug(slug)
+    if (folder === "learning/") return <LearningIndex slug={slug} allFiles={allFiles} />
     const [section, category] = folder.split("/")
     const posts = allFiles.filter(isDirectoryEntry)
     const pages = posts

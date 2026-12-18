@@ -6,7 +6,14 @@ import { QuartzComponent } from "./types"
 // @ts-ignore
 import script from "./scripts/gardenNav.inline"
 
-const sections = { home: "홈", notes: "노트", projects: "프로젝트", blog: "블로그", tags: "태그" }
+const sections = {
+  home: "홈",
+  learning: "Learning",
+  notes: "노트",
+  projects: "프로젝트",
+  blog: "블로그",
+  tags: "태그",
+}
 
 const ReaderMode = ReaderModeConstructor()
 
@@ -67,6 +74,12 @@ export const GardenCrumb: QuartzComponent = ({ fileData }) => {
         <GardenIcon name="back" />
         {sections[section as keyof typeof sections]}
       </a>
+      {section === "learning" && (
+        <>
+          <span aria-hidden="true">/</span>
+          <span>{String(fileData.frontmatter!.area)}</span>
+        </>
+      )}
       {section === "notes" && slug.split("/").length > 2 && (
         <>
           <span aria-hidden="true">/</span>

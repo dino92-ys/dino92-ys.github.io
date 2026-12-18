@@ -3,6 +3,7 @@ import { PageLayout, SharedLayout } from "./quartz/cfg"
 import * as Component from "./quartz/components"
 import { GardenCrumb, GardenNav } from "./quartz/components/GardenNav"
 import { GardenMeta, MajorTags, RelatedNotes } from "./quartz/components/Garden"
+import { LearningNav } from "./quartz/components/Learning"
 import type { QuartzComponent, QuartzComponentProps } from "./quartz/components/types"
 
 export { isProjectArticle } from "./quartz/components/GardenList"
@@ -31,7 +32,7 @@ const onArticle = (component: QuartzComponent) =>
 export const sharedPageComponents: SharedLayout = {
   head: Component.Head(),
   header: [],
-  afterBody: [RelatedNotes],
+  afterBody: [LearningNav, RelatedNotes],
   footer: Component.Footer({
     links: { GitHub: "https://github.com/dino92-ys" },
   }),

@@ -5,6 +5,7 @@ import { FullSlug, resolveRelative, simplifySlug } from "../util/path"
 import { GardenList, GardenByline, isGardenPost, isProjectArticle, rankTags } from "./GardenList"
 import { GardenScene, CookieArt } from "./GardenArt"
 import { GardenIcon } from "./GardenIcon"
+import { isLearningLesson } from "../util/learning"
 
 function SectionTitle({
   title,
@@ -37,7 +38,9 @@ export function GardenHome({
   about: ComponentChildren
 }) {
   const slug = "index" as FullSlug
-  const posts = allFiles.filter(isGardenPost).sort(byDateAndAlphabetical(cfg))
+  const posts = allFiles
+    .filter((page) => isGardenPost(page) && !isLearningLesson(page))
+    .sort(byDateAndAlphabetical(cfg))
   const recent = posts.slice(0, 3)
   const project = posts.find(
     (page) => isProjectArticle(page) && page.frontmatter?.doc_id === "PRJ-004",
@@ -115,10 +118,13 @@ export const MajorTags: QuartzComponent = ({ allFiles, fileData }) => {
 
 export const GardenMeta: QuartzComponent = ({ fileData, cfg }) => (
   <>
+    {isLearningLesson(fileData) && (
+      <p class="learning-question">{fileData.frontmatter!.description}</p>
+    )}
     <GardenByline page={fileData} cfg={cfg} slug={fileData.slug!} />
     {fileData.toc && fileData.toc.length > 0 && (
       <details class="garden-compact-toc">
-        <summary>목차</summary>
+        <summary>{isLearningLesson(fileData) ? "이 글의 목차" : "목차"}</summary>
         {fileData.toc.map((item) => (
           <a href={`#${item.slug}`}>{item.text}</a>
         ))}

@@ -309,6 +309,7 @@ document.addEventListener("nav", (e: CustomEventMap["nav"]) => {
       const index = await fetchData
       function articles(parent: HTMLElement, slugs: FullSlug[]) {
         for (const [dir, type] of [
+          ["learning", "Learning"],
           ["notes", "노트"],
           ["projects", "프로젝트"],
           ["blog", "블로그"],

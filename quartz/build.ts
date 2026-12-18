@@ -14,6 +14,7 @@ import chokidar from "chokidar"
 import { ProcessedContent } from "./plugins/vfile"
 import { Argv, BuildCtx } from "./util/ctx"
 import { glob, toPosixPath } from "./util/glob"
+import { LearningValidationError } from "./util/learning"
 import { trace } from "./util/trace"
 import { options } from "./util/sourcemap"
 import { Mutex } from "async-mutex"
@@ -82,13 +83,15 @@ async function buildQuartz(argv: Argv, mut: Mutex, clientRefresh: () => void) {
   ctx.allSlugs = allFiles.map((fp) => slugifyFilePath(fp as FilePath))
 
   const parsedFiles = await parseMarkdown(ctx, filePaths)
-  const filteredContent = filterContent(ctx, parsedFiles)
-
-  await emitContent(ctx, filteredContent)
+  try {
+    const filteredContent = filterContent(ctx, parsedFiles)
+    await emitContent(ctx, filteredContent)
+  } finally {
+    release()
+  }
   console.log(
     styleText("green", `Done processing ${markdownPaths.length} files in ${perf.timeSince()}`),
   )
-  release()
 
   if (argv.watch) {
     ctx.incremental = true
@@ -176,21 +179,30 @@ async function startWatching(
 }
 
 async function rebuild(changes: ChangeEvent[], clientRefresh: () => void, buildData: BuildData) {
-  const { ctx, contentMap, mut, changesSinceLastBuild } = buildData
-  const { argv, cfg } = ctx
+  const { ctx, mut } = buildData
 
   const buildId = randomIdNonSecure()
   ctx.buildId = buildId
   buildData.lastBuildMs = new Date().getTime()
-  const numChangesInBuild = changes.length
-  const release = await mut.acquire()
+  await mut.runExclusive(async () => {
+    // if there's another build after us, let them do it
+    if (ctx.buildId !== buildId) return
+    const numChangesInBuild = changes.length
+    try {
+      await rebuildContent(changes, buildData)
+    } catch (err) {
+      if (!(err instanceof LearningValidationError)) throw err
+      console.error(err.message)
+      return
+    }
+    changes.splice(0, numChangesInBuild)
+    clientRefresh()
+  })
+}
 
-  // if there's another build after us, release and let them do it
-  if (ctx.buildId !== buildId) {
-    release()
-    return
-  }
-
+async function rebuildContent(changes: ChangeEvent[], buildData: BuildData) {
+  const { ctx, contentMap, changesSinceLastBuild } = buildData
+  const { argv, cfg } = ctx
   const perf = new PerfTimer()
   perf.addEvent("rebuild")
   console.log(styleText("yellow", "Detected change, rebuilding..."))
@@ -200,7 +212,6 @@ async function rebuild(changes: ChangeEvent[], clientRefresh: () => void, buildD
     changesSinceLastBuild[change.path] = change.type
   }
 
-  const staticResources = getStaticResourcesFromPlugins(ctx)
   const pathsToParse: FilePath[] = []
   for (const [fp, type] of Object.entries(changesSinceLastBuild)) {
     if (type === "delete" || path.extname(fp) !== ".md") continue
@@ -255,13 +266,23 @@ async function rebuild(changes: ChangeEvent[], clientRefresh: () => void, buildD
   // update allFiles and then allSlugs with the consistent view of content map
   ctx.allFiles = Array.from(contentMap.keys())
   ctx.allSlugs = ctx.allFiles.map((fp) => slugifyFilePath(fp as FilePath))
-  let processedFiles = filterContent(
+  const processedFiles = filterContent(
     ctx,
     Array.from(contentMap.values())
       .filter((file) => file.type === "markdown")
       .map((file) => file.content),
   )
 
+  // 단원 변경은 모든 페이지의 메뉴와 단원 간 이동에 영향을 준다.
+  // 부분 출력은 초안으로 돌린 글의 이전 HTML, 별칭과 소셜 이미지를 남길 수 있다.
+  if (changeEvents.some(({ path }) => path.startsWith("learning/"))) {
+    await rm(argv.output, { recursive: true, force: true })
+    await emitContent(ctx, processedFiles)
+    buildData.changesSinceLastBuild = {}
+    return
+  }
+
+  const staticResources = getStaticResourcesFromPlugins(ctx)
   let emittedFiles = 0
   for (const emitter of cfg.plugins.emitters) {
     // Try to use partialEmit if available, otherwise assume the output is static
@@ -292,9 +313,6 @@ async function rebuild(changes: ChangeEvent[], clientRefresh: () => void, buildD
 
   console.log(`Emitted ${emittedFiles} files to \`${argv.output}\` in ${perf.timeSince("rebuild")}`)
   console.log(styleText("green", `Done rebuilding in ${perf.timeSince()}`))
-  changes.splice(0, numChangesInBuild)
-  clientRefresh()
-  release()
 }
 
 export default async (argv: Argv, mut: Mutex, clientRefresh: () => void) => {

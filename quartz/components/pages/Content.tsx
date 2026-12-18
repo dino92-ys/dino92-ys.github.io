@@ -2,11 +2,12 @@ import { ComponentChildren } from "preact"
 import type { Element, Root } from "hast"
 import { toString } from "hast-util-to-string"
 import { htmlToJsx } from "../../util/jsx"
+import { isLearningLesson } from "../../util/learning"
 import { GardenHome } from "../Garden"
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "../types"
 
-// 문장 위주인 프로젝트 표는 작은 화면에서 한 행씩 읽도록 열 제목을 보존합니다.
-function prepareProjectTables(tree: Root) {
+// 문장 위주의 표는 작은 화면에서 한 행씩 읽도록 열 제목을 보존합니다.
+function prepareResponsiveTables(tree: Root) {
   function elements(node: Pick<Root, "children">, tag: string) {
     return node.children.filter(
       (child): child is Element => child.type === "element" && child.tagName === tag,
@@ -33,8 +34,11 @@ function prepareProjectTables(tree: Root) {
 }
 
 const Content: QuartzComponent = ({ fileData, tree, allFiles, cfg }: QuartzComponentProps) => {
-  if (fileData.slug?.startsWith("projects/") && tree.type === "root")
-    prepareProjectTables(tree as Root)
+  if (
+    (fileData.slug?.startsWith("projects/") || isLearningLesson(fileData)) &&
+    tree.type === "root"
+  )
+    prepareResponsiveTables(tree as Root)
   // 홈의 첫 구분선 앞은 첫 화면에, 뒤는 펼쳐 보는 소개에 표시합니다.
   let intro: ComponentChildren = null
   if (fileData.slug === "index" && tree.type === "root") {

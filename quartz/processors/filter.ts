@@ -1,11 +1,13 @@
 import { BuildCtx } from "../util/ctx"
 import { PerfTimer } from "../util/perf"
 import { ProcessedContent } from "../plugins/vfile"
+import { validateLearning } from "../util/learning"
 
 export function filterContent(ctx: BuildCtx, content: ProcessedContent[]): ProcessedContent[] {
   const { cfg, argv } = ctx
   const perf = new PerfTimer()
   const initialLength = content.length
+  validateLearning(content.map(([, file]) => file.data))
   for (const plugin of cfg.plugins.filters) {
     const updatedContent = content.filter((item) => plugin.shouldPublish(ctx, item))
 

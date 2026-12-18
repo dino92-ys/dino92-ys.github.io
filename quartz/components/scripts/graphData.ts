@@ -3,6 +3,7 @@ import remarkParse from "remark-parse"
 import remarkGfm from "remark-gfm"
 import { toString } from "mdast-util-to-string"
 import { FullSlug, slugTag } from "../../util/path"
+import { isLearningLesson } from "../../util/learning"
 import type { QuartzPluginData } from "../../plugins/vfile"
 import path from "node:path"
 
@@ -88,13 +89,14 @@ export function buildGraph(
     if (!links.has(key)) links.set(key, { from, to, relations: [], count: 0 })
     return links.get(key)!
   }
-  for (const { slug, frontmatter: fm, relativePath } of files) {
+  for (const file of files) {
+    const { slug, frontmatter: fm, relativePath } = file
     if (
       !slug ||
       !fm ||
       fm.draft === true ||
       fm.draft === "true" ||
-      !/^(notes|projects|blog)\//.test(slug) ||
+      (!/^(notes|projects|blog)\//.test(slug) && !isLearningLesson(file)) ||
       (slug.endsWith("/index") && !fm.doc_id)
     )
       continue

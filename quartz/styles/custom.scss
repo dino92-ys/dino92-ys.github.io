@@ -3,6 +3,7 @@
 @use "../components/styles/gardenList";
 @use "./gardenNav";
 @use "./gardenContent";
+@use "./learning";
 
 :root {
   --paper: var(--light);

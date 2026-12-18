@@ -4,6 +4,7 @@ import type { ComponentChildren } from "preact"
 import type { GlobalConfiguration } from "../cfg"
 import type { QuartzPluginData } from "../plugins/vfile"
 import { htmlToJsx } from "../util/jsx"
+import { isLearningLesson } from "../util/learning"
 import { FullSlug, getAllSegmentPrefixes, resolveRelative } from "../util/path"
 import { getDate } from "./Date"
 import { GardenIcon } from "./GardenIcon"
@@ -13,15 +14,17 @@ export function isProjectArticle({ slug, frontmatter }: QuartzPluginData) {
   return slug?.startsWith("projects/") === true && /^PRJ-\d+$/.test(String(frontmatter?.doc_id))
 }
 
-export function isDirectoryEntry({ slug, frontmatter }: QuartzPluginData) {
+export function isDirectoryEntry(page: QuartzPluginData) {
+  const { slug, frontmatter } = page
   if (!slug || slug === "index" || slug.startsWith("tags/")) return false
+  if (slug.startsWith("learning/")) return isLearningLesson(page)
   if (frontmatter?.draft === true || frontmatter?.draft === "true") return false
   // 프로젝트는 폴더의 index.md에 작성하므로 문서 번호로 목록과 구분합니다.
   return !slug.endsWith("/index") || Boolean(frontmatter?.doc_id)
 }
 
 export function isGardenPost(page: QuartzPluginData) {
-  return isDirectoryEntry(page) && /^(blog|notes|projects)\//.test(page.slug!)
+  return isDirectoryEntry(page) && /^(learning|blog|notes|projects)\//.test(page.slug!)
 }
 
 export function rankTags(pages: QuartzPluginData[]) {
