@@ -34,6 +34,7 @@
 | 020       | NTE-016 | 노트     | 임베딩 입력의 토큰 제한과 프롬프트 근거의 글자 수 제한은 다르다  | 2026-12-16  | 2026-12-16  | 공개 | `content/notes/AI/nte-016-embedding-prompt-limits-20261216.md`              | `/notes/ai/embedding-prompt-limits`                |
 | 021       | NTE-017 | 노트     | LLM 답변에 사용할 숫자를 코드로 계산하는 이유                    | 2026-12-16  | 2026-12-16  | 공개 | `content/notes/AI/nte-017-llm-number-calculation-20261216.md`               | `/notes/ai/llm-number-calculation`                 |
 | 022       | NTE-018 | 노트     | 형태소 분석만으로 같은 의미의 단어를 함께 검색할 수 있을까       | 2026-12-16  | 2026-12-16  | 공개 | `content/notes/AI/nte-018-morphology-synonyms-20261216.md`                  | `/notes/ai/morphology-synonyms`                    |
+| 023       | NTE-019 | 노트     | IDF는 낱말의 중요도가 아니라 드문 정도를 잰다                    | 2026-12-21  | 2026-12-21  | 초안 | `content/notes/AI/nte-019-idf-measures-rarity-20261221.md`                  | `/notes/ai/idf-measures-rarity`                    |
 
 ## 기존 블로그 문서: 원문 작성일·순서 확인 대기
 
