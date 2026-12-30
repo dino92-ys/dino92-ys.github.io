@@ -43,6 +43,10 @@
 | 029       | NTE-025 | 노트     | 자동 검사 통과율로 줄이려는 오류가 감소했는지 알 수 있을까                  | 2026-12-28  | 2026-12-28  | 공개 | `content/notes/AI/nte-025-target-error-metrics-20261228.md`                 | `/notes/ai/target-error-metrics`                   |
 | 030       | NTE-026 | 노트     | 문제를 발견한 평가 문항으로 개선 효과까지 검증해도 될까                     | 2026-12-28  | 2026-12-28  | 공개 | `content/notes/AI/nte-026-reusing-evaluation-queries-20261228.md`           | `/notes/ai/reusing-evaluation-queries`             |
 | 031       | NTE-027 | 노트     | 여러 LLM 채점기가 같은 판단을 내리면 신뢰할 수 있을까                       | 2026-12-28  | 2026-12-28  | 공개 | `content/notes/AI/nte-027-llm-judge-agreement-20261228.md`                  | `/notes/ai/llm-judge-agreement`                    |
+| 032       | NTE-028 | 노트     | 한쪽 채점이 누락된 문항을 양쪽 평가에서 제외하는 이유                       | 2026-12-29  | 2026-12-29  | 초안 | `content/notes/math-stats/nte-028-paired-evaluation-20261229.md`            | `/notes/math-stats/paired-evaluation`              |
+| 033       | NTE-029 | 노트     | 신뢰구간 전체가 음수여도 비열등성 기준을 통과할 수 있는 이유                | 2026-12-29  | 2026-12-29  | 초안 | `content/notes/math-stats/nte-029-noninferiority-margin-20261229.md`        | `/notes/math-stats/noninferiority-margin`          |
+| 034       | NTE-030 | 노트     | RRF에서 상위에 있던 문서가 최종 검색 결과에서 빠지는 이유                   | 2026-12-29  | 2026-12-29  | 초안 | `content/notes/AI/nte-030-ranking-after-rrf-20261229.md`                    | `/notes/ai/ranking-after-rrf`                      |
+| 035       | NTE-031 | 노트     | 질문 수를 늘리면 독립적인 평가 표본도 늘어날까                              | 2026-12-30  | 2026-12-30  | 초안 | `content/notes/math-stats/nte-031-questions-and-samples-20261230.md`        | `/notes/math-stats/questions-and-samples`          |
 
 ## 기존 블로그 문서: 원문 작성일·순서 확인 대기
 
