@@ -1,4 +1,4 @@
-import { joinSegments } from "../../util/path"
+import { Dino } from "../Dino"
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "../types"
 
 const NotFound: QuartzComponent = ({ cfg }: QuartzComponentProps) => {
@@ -11,7 +11,7 @@ const NotFound: QuartzComponent = ({ cfg }: QuartzComponentProps) => {
       <div class="lost-code" role="img" aria-label="404">
         <span>4</span>
         <div class="lost-portrait">
-          <img src={joinSegments(baseDir, "static/icon.png")} alt="" width="564" height="423" />
+          <Dino />
         </div>
         <span>4</span>
       </div>

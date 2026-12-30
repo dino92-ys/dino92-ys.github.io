@@ -1,3 +1,5 @@
+import { Dino } from "./Dino"
+
 export function GardenScene() {
   return (
     <div class="garden-scene">
@@ -9,10 +11,6 @@ export function GardenScene() {
         stroke-linecap="round"
       >
         <defs>
-          {/* 원본 손그림(564×423)의 흰 배경과 글씨만 가려 정원에 겹칩니다. */}
-          <clipPath id="dino-portrait-edge">
-            <path d="M231 88Q231 59 276 37L290 56Q307 34 341 30L339 53Q363 38 388 46L389 70Q425 57 438 66L434 98Q464 93 472 110L460 138Q477 146 482 160L464 190Q481 200 476 216L459 239Q482 242 472 259L449 279Q467 292 448 305L427 321Q446 337 427 347L404 352Q391 394 366 420L201 424 185 389 202 384 186 363 201 361 192 338 194 326 210 329 217 319 225 336 267 346 267 339Q227 331 210 296L218 280 262 260 264 240 254 249 242 239 229 248 224 239 209 246 197 235 188 247 166 236Q168 190 211 160 213 116 231 88Z" />
-          </clipPath>
           <linearGradient id="dino-light">
             <stop stop-color="white" stop-opacity="0" />
             <stop offset=".16" stop-color="white" stop-opacity=".1" />
@@ -183,14 +181,7 @@ export function GardenScene() {
             opacity=".2"
             d="M145 227q47-13 127-15 83-4 83 8 0 10-112 12-79 0-98-5Z"
           />
-          <g transform="translate(153 41) scale(.442)">
-            <image
-              href="./static/icon.png"
-              width="564"
-              height="423"
-              clip-path="url(#dino-portrait-edge)"
-            />
-          </g>
+          <Dino x={186} y={29} size={205} />
           <path fill="var(--bank)" d="M204 231q64-22 105-14t62 2l40 21-75 10H198Z" />
           <g transform="translate(-8 10) scale(.936) rotate(-6 186 205)">
             <path d="M91 225q39-6 47-10l120-2q7 12-40 19l-98 2Z" fill="var(--ink)" opacity=".19" />

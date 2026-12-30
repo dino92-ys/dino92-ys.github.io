@@ -111,7 +111,13 @@ try {
   assert.match(home, /노트 전체 보기/)
   assert.doesNotMatch(home, /class="readermode"/)
   assert.match(note, /class="readermode"/)
-  assert.match(missing, /src="\/static\/icon\.png"/)
+  for (const page of [home, missing]) {
+    assert.equal(page.match(/class="garden-dino"/g)?.length, 1)
+    assert.equal(page.match(/class="dino-plate"/g)?.length, 9)
+    assert.doesNotMatch(page, /<(?:img|image)[^>]+static\/icon\.png/)
+  }
+  assert.match(home, /<details class="dino-message">.*?<span>[^<]+<\/span>/s)
+  assert.doesNotMatch(note, /class="garden-dino"/)
   assert.match(missing, /href="\/"/)
   assert.doesNotMatch(missing, /data-open-graph/)
   assert.doesNotMatch(note, /class="related-notes"/)
